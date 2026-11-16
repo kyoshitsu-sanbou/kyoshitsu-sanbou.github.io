@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>放課後の座席診断｜あなたの恋愛スタイル</title>
+<meta name="description" content="27問・3分で分かる、あなたの恋愛スタイル。7つのタイプと、友達との相性。">
+<meta name="theme-color" content="#000000">
+<style>html,body{margin:0;background:#000}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap">
+<style>
+/* 夜の宇宙に浮かぶ惑星と、その地平線にぽつんと置かれた教室の机。黒地・白文字・星の光だけで、Appleの製品ページのように大きく静かに */
+:root {
+  --bg: #000;
+  --tile: #101014;
+  --text: #f5f5f7;
+  --dim: #86868b;
+  --faint: #3a3a40;
+  --gold: #ffd9a0;
+  --rose: #ff9fb3;
+  --nebula: #a5b4ff;
+  --glow: linear-gradient(90deg, #ffd9a0 0%, #ff9fb3 50%, #a5b4ff 100%);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro JP", "SF Pro Display", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: #000; }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, footer { position: relative; z-index: 1; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+.narrow { max-width: 680px; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(38px, 9vw, 80px); line-height: 1.12; }
+h2 { font-size: clamp(30px, 6.4vw, 56px); line-height: 1.16; }
+p { margin: 0; }
+.center { text-align: center; }
+.kicker { font-size: clamp(17px, 2.4vw, 21px); font-weight: 700; color: var(--gold); }
+.sub { font-size: clamp(19px, 3vw, 24px); font-weight: 500; color: var(--dim); line-height: 1.45; }
+.glowtext { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { appearance: none; border: 0; cursor: pointer; display: inline-block; text-decoration: none; text-align: center;
+  font: 700 17px/1 var(--font); padding: 16px 28px; border-radius: 980px; background: var(--text); color: #000; transition: transform .2s, opacity .2s; }
+.btn:hover { opacity: .88; }
+.btn:active { transform: scale(.97); }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--faint); }
+.link { color: #2997ff; background: none; border: 0; cursor: pointer; font: 500 16px var(--font); padding: 6px 0; }
+.home { color: var(--dim); background: none; border: 0; cursor: pointer; font: 500 14px var(--font); padding: 6px 0; white-space: nowrap; }
+.home::before { content: "‹ "; }
+.btn:focus-visible, .link:focus-visible, .home:focus-visible, .dot:focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
+
+/* ===== LP：1画面で完結。上に言葉、下に光りながら回る惑星 ===== */
+.hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(70% 45% at 85% 0%, rgba(165,180,255,.10), transparent 70%), radial-gradient(60% 40% at 0% 30%, rgba(255,159,179,.06), transparent 70%); }
+#planet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding-top: max(clamp(40px, 8.5vh, 120px), calc(env(safe-area-inset-top, 0px) + 24px)); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--gold); margin-bottom: clamp(14px, 2.4vh, 22px); }
+.headline { font-size: min(9.6vw, 5.4vh, 76px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; text-wrap: wrap; }
+.headline span { display: inline-block; white-space: nowrap; }
+.points { list-style: none; margin: clamp(18px, 3.2vh, 32px) 0 0; padding: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.1vh, 10px);
+  font-size: clamp(15px, 2vh, 18px); font-weight: 500; line-height: 1.5; color: #d2d2d7; }
+.points li { position: relative; padding-left: 20px; }
+.points li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--gold)); box-shadow: 0 0 10px var(--c, var(--gold)); }
+.points li:nth-child(1) { --c: var(--gold); }
+.points li:nth-child(2) { --c: var(--rose); }
+.points li:nth-child(3) { --c: var(--nebula); }
+.cta { margin-top: clamp(20px, 3.6vh, 36px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.facts { color: var(--dim); font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+.facts i { font-style: normal; margin: 0 .45em; color: var(--faint); }
+.invite { margin-top: 18px; max-width: 520px; padding: 12px 16px; border-radius: 14px; background: rgba(255,159,179,.1); color: #ffd0da; font-size: 14px; line-height: 1.55; }
+.disclaimer { position: absolute; z-index: 1; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom, 0px)); padding: 0 24px; text-align: center;
+  font-size: 11px; line-height: 1.6; color: rgba(245,245,247,.5); }
+.rise { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .2s; } .rise.d3 { animation-delay: .34s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* ===== 本文 ===== */
+.tile { background: var(--tile); border-radius: 26px; padding: clamp(24px, 4vw, 36px); display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.tile .lb { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--dim); }
+.tile .big { font-size: clamp(22px, 3.4vw, 28px); font-weight: 800; line-height: 1.3; }
+
+/* ===== 星の座席表 ===== */
+.sky-room { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.stars-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(10px, 3vw, 22px); width: 100%; max-width: 460px; }
+.seat-how { font-size: 13px; line-height: 1.7; color: var(--dim); margin: 0; }
+.seat-why { font-size: 14px; line-height: 1.75; color: var(--text); margin: 4px 0 0; }
+.board { width: 100%; max-width: 460px; padding: 5px 0; border-radius: 6px; background: #1d2a24; border: 1px solid #2c3d34; text-align: center; font-size: 11px; letter-spacing: .3em; color: #9fb8aa; }
+.sky-room .side { display: flex; justify-content: space-between; width: 100%; max-width: 460px; font-size: 11px; color: var(--dim); }
+.st { aspect-ratio: 1; display: grid; place-items: center; position: relative; }
+.st i { width: 4px; height: 4px; border-radius: 50%; background: #5a5a66; }
+.st.named i { width: 9px; height: 9px; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.8); }
+.st.named span { position: absolute; top: calc(50% + 9px); font-size: 10px; color: var(--dim); white-space: nowrap; }
+.st.me i { width: 16px; height: 16px; background: var(--gold); box-shadow: 0 0 18px 6px rgba(255,217,160,.55); animation: tw 2.4s ease-in-out infinite; }
+.st.you i { width: 16px; height: 16px; background: var(--rose); box-shadow: 0 0 18px 6px rgba(255,159,179,.5); animation: tw 2.4s ease-in-out infinite .6s; }
+.st.me span, .st.you span { position: absolute; top: calc(50% + 12px); font-size: 11px; font-weight: 700; color: var(--text); white-space: nowrap; }
+@keyframes tw { 50% { transform: scale(1.25); } }
+
+/* ===== 設問 ===== */
+.qtop { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(0,0,0,.72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid #1c1c22; }
+.qtop .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+.qtop .bar { flex: 1; height: 6px; border-radius: 6px; background: #26262c; overflow: hidden; }
+.qtop .bar i { display: block; height: 100%; width: 0; background: var(--glow); border-radius: 6px; transition: width .4s ease; }
+.qtop .pct { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.6em; text-align: right; }
+.qlist { padding-block: 22vh 40vh; display: flex; flex-direction: column; }
+.q { padding-block: 44px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; opacity: .22; transition: opacity .35s ease; border-bottom: 1px solid #17171c; }
+.q.done { opacity: .5; }
+.q.active { opacity: 1; }
+.q .qt { font-size: clamp(21px, 4.4vw, 28px); font-weight: 600; line-height: 1.5; max-width: 26em; }
+.scale { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3.4vw, 26px); width: 100%; }
+.scale .end { font-size: 15px; font-weight: 700; flex: 0 0 auto; }
+.scale .end.l { color: var(--nebula); }
+.scale .end.r { color: var(--gold); }
+.dot { appearance: none; cursor: pointer; border-radius: 50%; background: transparent; padding: 0; flex: 0 0 auto; border: 2.5px solid; transition: transform .15s, background .2s; }
+.dot[data-v="1"], .dot[data-v="5"] { width: 54px; height: 54px; }
+.dot[data-v="2"], .dot[data-v="4"] { width: 42px; height: 42px; }
+.dot[data-v="3"] { width: 30px; height: 30px; border-color: #6e6e76; }
+.dot[data-v="1"], .dot[data-v="2"] { border-color: var(--nebula); }
+.dot[data-v="4"], .dot[data-v="5"] { border-color: var(--gold); }
+.dot:hover { transform: scale(1.1); }
+.dot.on[data-v="1"], .dot.on[data-v="2"] { background: var(--nebula); box-shadow: 0 0 18px rgba(165,180,255,.6); }
+.dot.on[data-v="4"], .dot.on[data-v="5"] { background: var(--gold); box-shadow: 0 0 18px rgba(255,217,160,.6); }
+.dot.on[data-v="3"] { background: #6e6e76; }
+@media (max-width: 420px) { .scale .end { font-size: 13px; } .dot[data-v="1"], .dot[data-v="5"] { width: 46px; height: 46px; } .dot[data-v="2"], .dot[data-v="4"] { width: 36px; height: 36px; } }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 34em; }
+.pick { appearance: none; cursor: pointer; font: 600 16px/1.3 var(--font); color: var(--text); background: transparent; border-radius: 980px; padding: 12px 18px;
+  box-shadow: inset 0 0 0 1.5px var(--faint); transition: background .2s, box-shadow .2s, color .2s; }
+.pick:hover { box-shadow: inset 0 0 0 1.5px #6e6e76; }
+.pick.on { background: var(--gold); color: #000; box-shadow: 0 0 18px rgba(255,217,160,.45); }
+.pick:focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
+.qnote { color: var(--dim); font-size: 14px; text-align: center; padding-top: 8px; }
+.finish { padding-block: 40px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+/* 区切りの一言：全画面にぼやっと出て、消える */
+.veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 0 max(28px, env(safe-area-inset-left, 0px)); pointer-events: none;
+  background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; }
+.veil p { font-size: clamp(24px, 5.6vw, 40px); font-weight: 700; line-height: 1.5; text-align: center; filter: blur(8px); transform: scale(.98); }
+.veil.play { animation: veil 2.4s ease forwards; }
+.veil.play p { animation: veiltext 2.4s ease forwards; }
+@keyframes veil { 0% { opacity: 0; } 22% { opacity: 1; } 72% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes veiltext { 0% { filter: blur(10px); transform: scale(.97); } 30% { filter: blur(0); transform: none; } 75% { filter: blur(0); } 100% { filter: blur(6px); transform: scale(1.02); } }
+.loading { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; text-align: center; }
+.loading p { font-size: clamp(20px, 4vw, 26px); font-weight: 700; opacity: .18; transition: opacity .5s; }
+.loading p.on { opacity: 1; }
+
+/* ===== 結果 ===== */
+.r-top { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
+.r-hero { padding-block: clamp(60px, 12vh, 120px) 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.r-type { font-size: clamp(52px, 14vw, 120px); line-height: 1.05; letter-spacing: -0.02em; }
+.r-style { font-size: clamp(20px, 3.4vw, 26px); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-bottom: 40px; }
+.span2 { grid-column: span 2; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .span2 { grid-column: auto; } }
+/* 2軸の地図：横＝心の距離、縦＝心の揺れ */
+.map { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; align-self: center; margin: 8px 0 4px; }
+.map::before, .map::after { content: ""; position: absolute; background: #2a2a32; }
+.map::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.map::after { top: 50%; left: 0; right: 0; height: 1px; }
+.map .qd { position: absolute; width: 50%; height: 50%; display: flex; padding: 10px; font-size: 12px; color: var(--dim); line-height: 1.4; }
+.map .qd.tl { left: 0; top: 0; align-items: flex-start; }
+.map .qd.tr { right: 0; top: 0; align-items: flex-start; justify-content: flex-end; text-align: right; }
+.map .qd.bl { left: 0; bottom: 0; align-items: flex-end; }
+.map .qd.br { right: 0; bottom: 0; align-items: flex-end; justify-content: flex-end; text-align: right; }
+.map .qd.on { color: var(--text); font-weight: 700; }
+.map .me { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 22px 8px rgba(255,217,160,.5); transform: translate(-50%, -50%); transition: left 1s cubic-bezier(.2,.8,.2,1), top 1s cubic-bezier(.2,.8,.2,1); }
+.map-ax { display: flex; justify-content: space-between; max-width: 360px; width: 100%; align-self: center; font-size: 12px; color: var(--dim); }
+.barrow { display: flex; flex-direction: column; gap: 7px; }
+.barrow .top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+.barrow .top b { font-variant-numeric: tabular-nums; }
+.barrow .track { height: 8px; border-radius: 8px; background: #26262c; position: relative; overflow: hidden; }
+.barrow .track i { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--glow); transition: left .9s cubic-bezier(.2,.8,.2,1), width .9s cubic-bezier(.2,.8,.2,1); }
+.barrow .poles { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
+.core { font-size: clamp(23px, 3.8vw, 32px); font-weight: 700; line-height: 1.55; }
+.core em { font-style: normal; background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+@media (max-width: 620px) { .how { grid-template-columns: 1fr; } }
+.how div { display: flex; flex-direction: column; gap: 4px; }
+.how b { font-size: 14px; color: var(--gold); }
+.how span { font-size: 18px; font-weight: 600; line-height: 1.55; }
+ul.plain, ol.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; font-weight: 500; }
+ul.plain li { padding-left: 18px; position: relative; }
+ul.plain li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(255,217,160,.8); }
+ol.steps { counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+ol.steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #26262c; font-size: 14px; font-weight: 800; }
+.stopline { font-size: 18px; font-weight: 600; }
+.stopline b { color: var(--rose); }
+.road { display: flex; flex-direction: column; }
+.stg { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding-bottom: 18px; position: relative; }
+.stg::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 0; width: 2px; background: #26262c; }
+.stg:last-child::before { display: none; }
+.stg .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: #26262c; color: var(--dim); }
+.stg.done .n { background: #3a3a44; color: var(--text); }
+.stg.now .n { background: var(--gold); color: #000; box-shadow: 0 0 16px 4px rgba(255,217,160,.5); }
+.stg .t { font-weight: 700; font-size: 17px; }
+.stg.now .t::after { content: "今ここ"; margin-left: 8px; font-size: 12px; color: var(--gold); }
+.stg .d { color: var(--dim); font-size: 14px; }
+.score { font-size: clamp(64px, 14vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.toast { min-height: 1.4em; color: var(--gold); font-size: 15px; }
+textarea.copy { width: 100%; background: #000; color: var(--text); border: 1px solid var(--faint); border-radius: 14px; padding: 12px; font: 14px/1.6 var(--font); resize: none; }
+.storyimg { width: 100%; max-width: 280px; border-radius: 18px; align-self: center; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > * { flex: 1 1 200px; }
+footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #1c1c22; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .veil.play { opacity: 1; } .veil p { filter: none; } }
+</style>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="veil" id="veil" aria-live="polite"><p id="veilText"></p></div>
+
+<!-- ================= LP ================= -->
+<main id="v-lp">
+  <section class="hero">
+    <canvas id="planet" aria-hidden="true"></canvas>
+    <div class="hero-in wrap">
+      <p class="eyebrow rise">放課後の座席診断</p>
+      <h1 class="headline rise d1"><span>あの人を</span><span>好きになった日、</span><br><span>あなたは</span><span>どの席にいた？</span></h1>
+      <ul class="points rise d2">
+        <li>27の問いで、あなたの恋愛スタイルを測る</li>
+        <li>どう好きになり、どこでつまずくか</li>
+        <li>そして、どう変われるか</li>
+      </ul>
+      <div id="invite" class="invite" hidden></div>
+      <div class="cta rise d3">
+        <button class="btn" data-start>診断をはじめる</button>
+        <p class="facts">無料<i>·</i>約3分<i>·</i>登録なし<i>·</i>名前も連絡先も聞かない</p>
+      </div>
+    </div>
+    <p class="disclaimer">遊びと自己理解のための診断です。医療や心理の検査ではありません。答えはどこにも送りません。</p>
+  </section>
+</main>
+
+<!-- ================= 設問 ================= -->
+<main id="v-quiz" hidden>
+  <div class="qtop"><div class="wrap narrow"><button class="home" data-home>最初に戻る</button><div class="bar"><i id="pbar"></i></div><span class="pct" id="pct">0 / 27</span></div></div>
+  <div class="wrap narrow">
+    <div class="qlist" id="qlist"></div>
+    <div class="finish" id="finishBox" hidden><button class="btn" id="seeResult">結果を見る</button><p style="color:var(--dim);font-size:14px">答えを直したい時は、上の問いをもう一度押せばいい。</p></div>
+  </div>
+</main>
+
+<main id="v-load" hidden>
+  <div class="wrap loading" id="loadLines">
+    <p>答えを、受け止めている</p>
+    <p>心の揺れと距離を、測っている</p>
+    <p>教室の宇宙で、あなたの星を探している</p>
+  </div>
+</main>
+
+<!-- ================= 結果 ================= -->
+<main id="v-result" hidden>
+  <div class="wrap">
+    <div class="r-top"><button class="home" data-home>最初に戻る</button><button class="link" id="again2">もう一回やる</button></div>
+    <section class="r-hero">
+      <p class="kicker">あなたの恋愛スタイルは</p>
+      <h1 class="r-type glowtext" id="rType"></h1>
+      <p class="r-style" id="rStyle"></p>
+      <p class="sub" id="rCatch" style="max-width:24em"></p>
+    </section>
+    <div class="grid">
+      <div class="tile">
+        <span class="lb">心の地図</span>
+        <div class="map" id="map">
+          <div class="qd tl" data-q="tl">近づきたいけど<br>揺れる</div>
+          <div class="qd tr" data-q="tr">近づきたいのに<br>怖い</div>
+          <div class="qd bl" data-q="bl">安心して<br>近づける</div>
+          <div class="qd br" data-q="br">一人が<br>楽</div>
+          <span class="me" id="mapDot" style="left:50%;top:50%"></span>
+        </div>
+        <div class="map-ax"><span>← 近づきたい</span><span>離れたくなる →</span></div>
+        <p style="color:var(--dim);font-size:13px" id="mapNote"></p>
+      </div>
+      <div class="tile"><span class="lb">動き方</span><div style="display:flex;flex-direction:column;gap:22px" id="rBars"></div>
+        <div style="border-top:1px solid #26262c;padding-top:16px;display:flex;flex-direction:column;gap:6px"><span class="lb">教室の中の、あなたの席</span><p class="seat-how">教室を上から見た図。点の1つ1つが席で、上が黒板。そのスタイルの人が、クラスの中でいがちな場所に光っている。</p><div class="sky-room"><div class="board">黒板</div><div class="stars-grid" id="rSeats"></div><div class="side"><span>窓側</span><span>廊下側</span></div></div><p class="seat-why" id="rSeatWhy"></p></div>
+      </div>
+      <div class="tile span2"><span class="lb">あなたの恋愛スタイル</span><div class="how" id="rHow"></div></div>
+      <div class="tile span2"><span class="lb">まだ言葉になっていない気持ち</span><p class="core" id="rCore"></p></div>
+      <div class="tile"><span class="lb">相手からは、こう見えている</span><p style="font-size:19px;font-weight:600;line-height:1.65" id="rSeen"></p></div>
+      <div class="tile"><span class="lb">あなたの強み</span><ul class="plain" id="rStrength"></ul></div>
+      <div class="tile span2" style="background:linear-gradient(180deg,#14141a,#101014)">
+        <span class="lb">変えられるか</span>
+        <p class="core" style="font-size:clamp(22px,3.4vw,28px)">変えられる。恋愛スタイルは、生まれつきの性格じゃない。</p>
+        <p style="color:var(--dim);font-size:16px">愛着の研究でも、人との経験を重ねて後から安定していく人がいると言われている。必要なのは、クセに気づくことと、小さな練習を続けることだけだ。</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px"><span class="lb">整ったら、こうなる</span><p style="font-size:21px;font-weight:700" id="rGoal"></p></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px"><span class="lb">今日からの3つの練習</span><ol class="steps" id="rPractice"></ol></div>
+        <p class="stopline" style="margin-top:6px">やめること：<b id="rStop"></b></p>
+      </div>
+      <div class="tile span2">
+        <span class="lb">今のあなたへ</span>
+        <p style="font-size:14px;color:var(--gold);font-weight:600" id="rNowTag"></p>
+        <p style="font-size:19px;font-weight:600;line-height:1.7" id="rNow"></p>
+        <div style="border-top:1px solid #26262c;padding-top:16px;display:flex;flex-direction:column;gap:6px"><span class="lb">あなたの悩みの、最初の一歩</span><p style="font-size:19px;font-weight:600;line-height:1.7" id="rFirst"></p></div>
+      </div>
+      <div class="tile span2" id="offer">
+        <span class="lb" id="offerLb"></span>
+        <p class="big" style="font-size:clamp(22px,3.4vw,28px)" id="offerTitle"></p>
+        <p style="font-size:17px;color:#d2d2d7;line-height:1.7" id="offerBody"></p>
+        <div class="row" style="align-items:center"><a class="btn" href="https://www.instagram.com/kyoshitsu_sanbou/" target="_blank" rel="noopener" id="offerBtn">インスタで公開を待つ</a></div>
+        <p style="color:var(--dim);font-size:13px" id="offerNote"></p>
+      </div>
+      <div class="tile span2" id="compat" hidden>
+        <span class="lb">2人の相性</span>
+        <div style="display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap"><span class="score glowtext" id="cScore"></span><span style="font-size:19px;font-weight:800;padding-bottom:10px" id="cPair"></span></div>
+        <ul class="plain" id="cText"></ul>
+        <p style="color:var(--dim);font-size:13px">相性は、2人のスタイルから出した遊びの目安。</p>
+      </div>
+      <div class="tile span2">
+        <span class="lb">友達と相性を見る</span>
+        <p class="big" style="font-size:22px">結果つきのリンクを送ると、相手が答えた時に2人の相性が出る。</p>
+        <div class="row"><button class="btn" id="share">リンクを送る</button><button class="btn ghost" id="mkimg">ストーリー用の画像</button></div>
+        <p class="toast" id="toast" role="status"></p>
+        <textarea class="copy" id="copybox" rows="3" readonly hidden></textarea>
+        <img class="storyimg" id="storyimg" alt="ストーリー用の結果画像" hidden>
+        <p style="color:var(--dim);font-size:14px" id="imgnote" hidden>画像を長押しして保存するか、スクショしてストーリーに載せてみて。</p>
+      </div>
+    </div>
+    <div class="center" style="padding-bottom:60px;display:flex;gap:28px;justify-content:center"><button class="home" data-home>最初に戻る</button><button class="link" id="again">もう一回やる</button></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <span>参謀｜教室の恋愛　@kyoshitsu_sanbou</span>
+  <span>答えはこの画面の中だけで計算しています。名前・連絡先・答えの内容は、どこにも送りません。</span>
+</footer>
+
+<script>
+const SHARE_BASE = ""; // 公開したら、ここに診断ページのURLを入れる
+const IG = "@kyoshitsu_sanbou";
+
+// 4つの軸。値は -1〜1
+const AXES = [
+  { key: "A", name: "心の揺れ", plus: "相手の反応で揺れる", minus: "落ち着いている" },
+  { key: "V", name: "心の距離", plus: "近づくと離れたくなる", minus: "近づきたい" },
+  { key: "M", name: "動き出し", plus: "自分から動く", minus: "待つ" },
+  { key: "O", name: "本音", plus: "言葉にして出す", minus: "しまっておく" },
+];
+
+// 最初の3問（選ぶ問い）。結果の「今のあなたへ」と案内の出し分けに使う。スタイルの判定には使わない
+const PRE = [
+  { key: "sex", text: "あなたは？", opts: ["男子", "女子", "答えない"] },
+  { key: "now", text: "今のあなたに、一番近いのは？", opts: ["好きな人はいない", "気になる人がいる", "片思い中", "いい感じの人がいる", "付き合っている", "終わったあと"] },
+  { key: "worry", text: "いちばん近い悩みは？", opts: ["人と話すこと自体が怖い", "人とは話せるけど、異性と話せない", "教室での立ち位置に自信がない", "見た目や清潔感に自信がない", "好きな人との距離の縮め方が分からない", "付き合ってからの関係に悩んでいる"] },
+];
+
+// 24の問い：[文, 軸, 向き(+1なら「そう」で＋側)]。恋愛の経験がなくても、友達や気になった人との関わりで答えられる文にしている
+const QS = [
+  ["LINEの返信が遅いと、「嫌われたかも」と考えてしまう", "A", 1],
+  ["友達でも、仲が深まりすぎると一人になりたくなる", "V", 1],
+  ["気になる人ができたら、すぐ何か行動したくなる", "M", 1],
+  ["嫌なことがあっても、表では笑ってしまう", "O", -1],
+  ["相手の機嫌が悪いと、自分のせいかと不安になる", "A", 1],
+  ["困った時は、人に頼るより自分で何とかしたい", "V", 1],
+  ["話しかける前に、頭の中で何回も練習する", "M", -1],
+  ["好きなものの話になると、つい熱く語ってしまう", "O", 1],
+  ["人の気持ちを、わりと信じて待てる", "A", -1],
+  ["仲のいい人とは、毎日でも話したい", "V", -1],
+  ["「いける」と確信が持てるまで、自分からは動けない", "M", -1],
+  ["自分の意見より、相手が求めていそうな答えを言いがちだ", "O", -1],
+  ["気になる人ができると、その人のことで頭がいっぱいになる", "A", 1],
+  ["人から好意を向けられすぎると、少し引いてしまう", "V", 1],
+  ["気になる人には、自分から話題を振る", "M", 1],
+  ["気持ちは、言葉にしないと伝わらないと思う", "O", 1],
+  ["自分が大事にされているか、確かめたくなる時がある", "A", 1],
+  ["人と過ごすより、自分の時間を優先しがちだ", "V", 1],
+  ["動いて失敗した後悔より、動かなかった後悔の方が多い", "M", -1],
+  ["弱いところを見せるくらいなら、ふざけてごまかす", "O", -1],
+  ["返事が来なくても、自分の一日は普通に過ごせる", "A", -1],
+  ["落ち込んだ時は、誰かにそばにいてほしい", "V", -1],
+  ["誘いを断られても、わりとすぐ立ち直れる", "M", 1],
+  ["「本当はどう思ってるの？」と聞かれると、困る", "O", -1],
+];
+// 全部の問いの並び（選ぶ問い3つ → 5段階の問い24）
+const ITEMS = [...PRE.map((p, k) => ({ kind: "pick", k })), ...QS.map((q, k) => ({ kind: "scale", k }))];
+const NP = PRE.length;
+// 区切りの一言（キーはITEMSの位置）
+const PAUSES = { 3: "ここから24問。好きな人がいなくても大丈夫。友達や、気になった人との関わりで答えて。", 9: "ここまでで、あなたの心の揺れ方が見えてきた。", 15: "半分。ここから少し、答えにくい問いが増える。", 21: "あと6問で、あなたの星が決まる。" };
+
+// 今の状況ごとの言葉
+const NOW = [
+  "好きな人がいない今は、恋愛の準備期間だ。焦らなくていい。人と話す回数と、自分の世界を増やすほど、好きな人ができた時に動ける。",
+  "まだ何も始まっていない今が、一番動きやすい。いきなり距離を詰めなくていい。まず相手の視界に、自然に入ることから。",
+  "片思いは、相手の一言で一日が決まりやすい時期だ。相手を中心にしすぎず、自分の毎日も守ろう。",
+  "いい感じの時ほど、「壊したくない」で止まりやすい。関係を大切にしたまま、前に進む小さな一言を置いていこう。",
+  "付き合ってからは、近づきたい距離のちがいがすれ違いの元になる。自分のクセを知って、相手のペースも聞いてみよう。",
+  "終わったあとは、自分を責めすぎなくていい。何が起きたかを、このスタイルのクセから振り返ると、次は同じ所でつまずかない。",
+];
+// 悩みごとの最初の一歩
+const FIRST = [
+  "人と話すのが怖い時は、会話を目標にしなくていい。まずは挨拶と「ありがとう」を、毎日一回ずつ自分から言う。それだけで十分な一歩だ。",
+  "同性と話せるなら、話す力はもうある。足りないのは異性と話す回数だけだ。授業や係の用事のような、理由のある一言から始めよう。",
+  "教室での立ち位置は、急には変わらない。でも一人と仲良くなるだけで、居場所は広がる。話しやすい一人を決めて、毎日一言話そう。",
+  "見た目は、一番早く変えられる所だ。髪・眉・肌・服のしわ。まず清潔感から。お金をかけるより、毎日の手入れが先だ。",
+  "距離の縮め方が分からない時は、相手の話を聞く時間を増やすのが先。相手が好きに話せる人になれば、距離は自然に縮まる。",
+  "付き合ってからの悩みは、2人で話せないことから大きくなる。責める言い方ではなく、「私はこう感じた」で一つだけ伝えてみよう。",
+];
+
+// 7つの席。p＝4つの軸の典型（揺れ, 距離, 動き出し, 本音）
+const TYPES = [
+  { id: 1, name: "透明人間型", p: [0.5, 0.6, -1, -0.7], seat: [4, 0], stage: 0,
+    style: "近づきたいのに、怖くて自分を消すスタイル",
+    catch: "好きになっても、まだ相手の世界に存在していない。",
+    how: ["遠くから少しずつ。気づいたら好きになっている", "目で追うだけで、自分からは何もしない", "嫌われないように気をつかいすぎて、本音を言えずに疲れる", "何も言わずに、静かに距離を取る"],
+    core: "あなたが怖いのは、断られることじゃない。<em>誰にも気づかれないまま、恋が終わること</em>だ。だから先に「どうせ自分なんか」と言って、傷つく前に自分を消している。",
+    seen: "相手はあなたのことを、悪くも良くも思っていない。まだ「知らない人」だ。嫌われているわけじゃない。印象がゼロなだけだ。",
+    strength: ["人をよく見ていて、空気の変化に気づける", "話を最後まで聞ける", "一度仲良くなった人を大切にする"],
+    goal: "「自分はここにいていい」と思えたまま、好きな人のそばにいられる。",
+    practice: ["毎日一回、誰かに自分から挨拶する", "好きな人と目が合ったら、そらさずに1秒待つ", "自分の好きなものを一つ、人に話す"],
+    stop: "「どうせ自分なんか」と、先に結論を出すこと", give: "静かに話を聞ける落ち着き" },
+  { id: 2, name: "観察者型", p: [-0.3, 0.9, -0.8, -0.2], seat: [4, 3], stage: 1,
+    style: "一人が楽で、心の扉を閉めたまま見ているスタイル",
+    catch: "誰よりも見えているのに、一歩も動いていない。",
+    how: ["相手を観察して、頭で好きになる", "分析ばかりで、動く前に一日が終わる", "相手が近づきすぎると、息苦しくなる", "話し合いを避けて、一人で結論を出す"],
+    core: "あなたは、失敗したくないんじゃない。<em>失敗した自分を、自分で見たくない</em>んだ。だから分析を続けて、動かない理由を毎日きれいに作っている。",
+    seen: "相手からは「落ち着いてて、何考えてるか分からない人」。興味がないように見えている可能性が高い。",
+    strength: ["相手の小さな変化に気づく目", "自分の世界と好きなものを持っている", "感情に流されず判断できる"],
+    goal: "自分の世界を持ったまま、その中に相手を入れられる。",
+    practice: ["分析を一つやめて、相手に一言だけ聞く", "自分の考えを一つ、相手に話す", "「楽しかった」を言葉で伝える"],
+    stop: "頭の中だけで答えを出すこと", give: "相手の小さな変化に気づく目" },
+  { id: 3, name: "いい人止まり型", p: [0.7, -0.5, -0.2, -1], seat: [2, 2], stage: 2,
+    style: "嫌われたくなくて、自分を消して合わせるスタイル",
+    catch: "誰とでも話せる。でも恋愛の候補には入っていない。",
+    how: ["仲良くなった人を、だんだん好きになる", "相手に合わせ続けて、自分の色が消える", "不満をため込み、ある日急に限界が来る", "自分が悪かったと、先に謝ってしまう"],
+    core: "あなたは優しいんじゃない。<em>嫌われるのが怖くて、自分を出していない</em>だけだ。だから相手は、あなたがどんな人かを知らないまま「いい人」と呼んでいる。",
+    seen: "相手からは「安心できるけど、ドキッとしない人」。悪い印象は一つもない。だからこそ、特別にもならない。",
+    strength: ["一緒にいる人を安心させる空気", "相手の話に合わせるのがうまい", "敵を作らない"],
+    goal: "相手を大切にしながら、自分の意見もちゃんと言える。",
+    practice: ["1日1回、「私はこっちがいい」と自分で選ぶ", "自分の好きなものの話をする", "頼まれごとを一回、断ってみる"],
+    stop: "「なんでもいいよ」と言うこと", give: "一緒にいて安心できる空気" },
+  { id: 4, name: "盛り上げ役型", p: [-0.4, 0.6, 0.9, -0.6], seat: [0, 2], stage: 1,
+    style: "楽しさで近づき、本気になると離れるスタイル",
+    catch: "クラスの真ん中にいる。だからこそ恋が始まらない。",
+    how: ["一緒に騒げる人を好きになる", "いじりとノリで接して、本気を隠す", "真剣な話になると、茶化して逃げる", "笑ってごまかして、話し合わない"],
+    core: "あなたが怖いのは、つまらないと思われることじゃない。<em>本気を見せて、笑われること</em>だ。だから好きな人の前ほど、いじりとノリで本音を隠している。",
+    seen: "相手からは「楽しい人。でもみんなに同じ顔をしている人」。自分だけに向けられた言葉が、まだ一つもない。",
+    strength: ["場を明るくする力", "人を巻き込める行動力", "知り合いが多い"],
+    goal: "楽しさと本気の両方を、同じ人に見せられる。",
+    practice: ["好きな人にだけ、いじりなしで話す", "真面目な話を一回、最後まで聞く", "「ありがとう」を照れずに言う"],
+    stop: "大事な話を、笑いで終わらせること", give: "場を明るくする力" },
+  { id: 5, name: "空回り型", p: [0.8, -0.7, 1, 0.8], seat: [1, 4], stage: 1,
+    style: "不安が先に走って、追いかけすぎるスタイル",
+    catch: "好きになった瞬間、アクセル全開で相手を置いていく。",
+    how: ["一瞬で好きになる", "毎日連絡して、すぐに距離を詰める", "大事にされているか、何度も確かめたくなる", "返事を急かして、相手を追い詰める"],
+    core: "あなたは積極的なんじゃない。<em>待っている間の不安に耐えられない</em>んだ。だから返事を急かして、自分を安心させようとしている。",
+    seen: "相手からは「いい人そうだけど、ちょっと怖い」。あなたの気持ちの速さに、相手の気持ちが追いついていない。",
+    strength: ["迷わず動ける行動力", "気持ちをまっすぐ伝えられる", "失敗しても立ち直りが早い"],
+    goal: "好きな気持ちのまま、相手のペースを待てる。",
+    practice: ["LINEを送る前に、1時間置く", "相手から来た話題に乗る回数を増やす", "不安になったら、恋愛以外のことを一つやる"],
+    stop: "返事が来る前の、もう一通", give: "迷わず動ける行動力" },
+  { id: 6, name: "一途すぎ型", p: [1, -1, 0.3, 0.1], seat: [3, 1], stage: 2,
+    style: "相手に全部を預けて、世界が揺れるスタイル",
+    catch: "一人に全部を賭けて、自分の毎日を失っている。",
+    how: ["一人を、深く好きになる", "相手が一日の中心になる", "相手の予定や気持ちばかり気にして、自分が消える", "不安で眠れず、何度も確かめる"],
+    core: "あなたが欲しいのは、あの人そのものじゃない。<em>「自分はここにいていい」という安心</em>だ。それを一人に全部預けているから、返信一つで世界が揺れる。",
+    seen: "相手からは「大事にしてくれるけど、少し重い」。あなたの余裕のなさは、言葉より先に伝わっている。",
+    strength: ["まっすぐ人を大切にできる", "一度決めたら続けられる", "相手のことをよく覚えている"],
+    goal: "相手がいなくても、自分の毎日がちゃんと立っている。",
+    practice: ["恋愛以外で、本気になれることを一つ決める", "トーク履歴を読み返さない日を作る", "友達との時間を、週に一回は守る"],
+    stop: "返信の速さで、相手の気持ちを測ること", give: "まっすぐ大切にする気持ち" },
+  { id: 7, name: "あと一歩型", p: [0.4, 0.1, -0.9, 0.3], seat: [2, 4], stage: 3,
+    style: "近くまで行けるのに、最後に踏み出せないスタイル",
+    catch: "いい感じなのに、最後の一言だけが言えない。",
+    how: ["自然に仲良くなって、好きになる", "いい関係を壊したくなくて、今のままを選ぶ", "大事なことほど言えずに、相手を待たせる", "気まずくなるのが怖くて、話を先に延ばす"],
+    core: "あなたが守っているのは、相手との関係じゃない。<em>「まだ断られていない自分」</em>だ。言わなければ、可能性はゼロにならない。だから言えない。",
+    seen: "相手からは「仲のいい友達」。待っている間に、相手の中であなたは友達の場所に固まっていく。",
+    strength: ["自然に仲良くなれる距離感", "相手を楽しませる会話ができる", "関係を雑に扱わない"],
+    goal: "関係を大切にしたまま、前に進む一言を言える。",
+    practice: ["「今度あそこ行こうよ」を一回だけ言う", "自分の気持ちを、1割だけ言葉にする", "言う日を、自分で先に決める"],
+    stop: "「もう少し仲良くなってから」と延ばすこと", give: "自然に仲良くなれる距離感" },
+];
+const HOW_LB = ["好きになり方", "好きになったあと", "仲が深まると", "すれ違った時"];
+
+const $ = (id) => document.getElementById(id);
+const T = (id) => TYPES.find((t) => t.id === id);
+const VIEWS = ["v-lp", "v-quiz", "v-load", "v-result"];
+let onLP = () => {};
+function show(v) {
+  VIEWS.forEach((x) => ($(x).hidden = x !== v));
+  document.querySelector("footer").hidden = v === "v-lp"; // LPは1画面で完結させる
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if (v === "v-lp") onLP();
+}
+
+// ===== 星空 =====
+(function starfield() {
+  const cv = $("stars"), g = cv.getContext("2d");
+  let W, H, stars = [], shoot = null, red = null, nextRed = 6000 + Math.random() * 8000;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    stars = Array.from({ length: Math.round((innerWidth * innerHeight) / 2600) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: (Math.random() ** 3 * 1.6 + 0.35) * dpr,
+      a: Math.random() * 0.7 + 0.2, s: Math.random() * 0.002 + 0.0006, p: Math.random() * 6.3,
+      c: Math.random() < 0.12 ? "255,217,160" : Math.random() < 0.2 ? "165,180,255" : "255,255,255" }));
+  }
+  function draw(t) {
+    g.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      const a = reduce ? s.a : s.a * (0.6 + 0.4 * Math.sin(t * s.s + s.p));
+      g.fillStyle = `rgba(${s.c},${a})`; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill();
+    }
+    if (!reduce) {
+      if (!shoot && Math.random() < 0.003) shoot = { x: Math.random() * W * 0.7, y: Math.random() * H * 0.4, v: (6 + Math.random() * 4) * (W / innerWidth), life: 1 };
+      if (shoot) {
+        const len = 120 * (W / innerWidth);
+        const grd = g.createLinearGradient(shoot.x, shoot.y, shoot.x - len, shoot.y - len * 0.45);
+        grd.addColorStop(0, `rgba(255,255,255,${shoot.life})`); grd.addColorStop(1, "rgba(255,255,255,0)");
+        g.strokeStyle = grd; g.lineWidth = 1.4 * (W / innerWidth); g.beginPath(); g.moveTo(shoot.x, shoot.y); g.lineTo(shoot.x - len, shoot.y - len * 0.45); g.stroke();
+        shoot.x += shoot.v; shoot.y += shoot.v * 0.45; shoot.life -= 0.018;
+        if (shoot.life <= 0) shoot = null;
+      }
+      // たまに、大きな赤い流れ星（20〜45秒に一度。右上から左下へ）
+      const sc = W / innerWidth;
+      if (!red && t > nextRed) red = { x: W * (0.45 + Math.random() * 0.5), y: -30 * sc, vx: -(7 + Math.random() * 3) * sc, vy: (3.6 + Math.random() * 1.6) * sc, life: 1 };
+      if (red) {
+        const len = 520 * sc, sp = Math.hypot(red.vx, red.vy), tx = red.x - (red.vx / sp) * len, ty = red.y - (red.vy / sp) * len;
+        const rg = g.createLinearGradient(red.x, red.y, tx, ty);
+        rg.addColorStop(0, `rgba(255,150,140,${red.life})`); rg.addColorStop(0.15, `rgba(255,70,70,${0.75 * red.life})`); rg.addColorStop(1, "rgba(255,40,40,0)");
+        g.save(); g.shadowColor = `rgba(255,50,50,${0.9 * red.life})`; g.shadowBlur = 40 * sc;
+        g.strokeStyle = rg; g.lineCap = "round"; g.lineWidth = 5.5 * sc; g.beginPath(); g.moveTo(red.x, red.y); g.lineTo(tx, ty); g.stroke();
+        g.fillStyle = `rgba(255,225,215,${red.life})`; g.beginPath(); g.arc(red.x, red.y, 5 * sc, 0, 6.283); g.fill(); g.restore();
+        red.x += red.vx; red.y += red.vy;
+        if (red.y > H * 0.75 || red.x < -len) red.life -= 0.035;
+        if (red.life <= 0) { red = null; nextRed = t + 20000 + Math.random() * 25000; }
+      }
+      requestAnimationFrame(draw);
+    }
+  }
+  size(); addEventListener("resize", size); requestAnimationFrame(draw);
+})();
+
+// ===== 惑星：イラスト調の大陸が、ゆっくり回る。大気の縁が光る =====
+(function planet() {
+  const cv = $("planet"), hero = cv.parentElement, inner = hero.querySelector(".hero-in");
+  const g = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 大陸の模様（正距円筒の地図）。球面上の3Dノイズから作るので、経度のつなぎ目が出ない
+  const TW = 384, TH = 192, tex = new Float32Array(TW * TH);
+  const hash = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683) ^ 0x2c1b3c6d; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  const fade = (t) => t * t * (3 - 2 * t);
+  function noise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const u = fade(x - xi), v = fade(y - yi), w = fade(z - zi);
+    const L = (a, b, t) => a + (b - a) * t, c = (a, b, d) => hash(xi + a, yi + b, zi + d);
+    return L(L(L(c(0, 0, 0), c(1, 0, 0), u), L(c(0, 1, 0), c(1, 1, 0), u), v), L(L(c(0, 0, 1), c(1, 0, 1), u), L(c(0, 1, 1), c(1, 1, 1), u), v), w);
+  }
+  function fbm(x, y, z, oct) { let s = 0, a = 0.5, f = 1, n = 0; for (let i = 0; i < oct; i++) { s += a * noise(x * f, y * f, z * f); n += a; a *= 0.5; f *= 2.03; } return s / n; }
+  const hist = new Uint32Array(512);
+  for (let j = 0; j < TH; j++) {
+    const lat = (0.5 - (j + 0.5) / TH) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
+    for (let i = 0; i < TW; i++) {
+      const lon = (i / TW) * Math.PI * 2, k = 1.8;
+      const x = cl * Math.cos(lon) * k, y = sl * k, z = cl * Math.sin(lon) * k;
+      const wx = fbm(x + 11.3, y, z, 3) - 0.5, wy = fbm(x, y + 7.1, z, 3) - 0.5, wz = fbm(x, y, z + 3.7, 3) - 0.5;
+      const v = fbm(x + wx * 1.8 + 40, y + wy * 1.8, z + wz * 1.8, 6);
+      tex[j * TW + i] = v; hist[Math.min(511, Math.max(0, Math.floor(v * 512)))]++;
+    }
+  }
+  let thr = 0.5;
+  for (let b = 511, acc = 0; b >= 0; b--) { acc += hist[b]; if (acc >= TW * TH * 0.3) { thr = b / 512; break; } } // 陸は3割
+
+  const TILT = 0.38, Nc = Math.cos(TILT), Ns = Math.sin(TILT); // 北極を少しこちらへ傾ける
+  const Lx = -0.22, Ly = 0.8, Lz = 0.02; // 光は上の奥から。上の縁だけ明るく、手前は夜
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  let W = 0, H = 0, R = 0, cx = 0, cy = 0, k = 1, S = 0, rows = 0, off, og, img, n = 0;
+  let pIdx, pU, pJ, pF, pLit, pRim, pTop, pA, dirty = true;
+
+  function layout() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    if (!W || !H) { dirty = true; return; }
+    dirty = false;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(W * 0.66, H * 0.62, 460);
+    const contentBottom = inner.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+    const deskH = Math.max(26, Math.min(44, R * 0.15));
+    let V = Math.min(H * 0.32, R * 1.05, H - contentBottom - deskH - 22); // 見える高さ
+    V = Math.max(V, Math.min(120, H * 0.18));
+    cx = W / 2; cy = H - V + R;
+    k = Math.min(dpr, 600 / (2 * R)); S = Math.ceil(2 * R * k); rows = Math.min(S, Math.ceil((V + 2) * k));
+    off = document.createElement("canvas"); off.width = S; off.height = rows; og = off.getContext("2d");
+    img = og.createImageData(S, rows);
+    const max = S * rows;
+    pIdx = new Int32Array(max); pU = new Float32Array(max); pJ = new Int32Array(max); pF = new Float32Array(max);
+    pLit = new Float32Array(max); pRim = new Float32Array(max); pTop = new Float32Array(max); pA = new Float32Array(max);
+    n = 0;
+    const Rk = R * k;
+    for (let py = 0; py < rows; py++) for (let px = 0; px < S; px++) {
+      const x = (px + 0.5 - Rk) / Rk, y = (Rk - py - 0.5) / Rk, r = Math.sqrt(x * x + y * y);
+      const a = Math.min(1, Math.max(0, (1 - r) * Rk + 0.5));
+      if (a <= 0) continue;
+      const z = Math.sqrt(Math.max(0, 1 - Math.min(1, r * r)));
+      const by = y * Nc + z * Ns, bz = z * Nc - y * Ns, lat = Math.asin(Math.max(-1, Math.min(1, by))), lon = Math.atan2(bz, x);
+      const tv = (0.5 - lat / Math.PI) * TH - 0.5, j0 = Math.max(0, Math.min(TH - 2, Math.floor(tv)));
+      pIdx[n] = (py * S + px) * 4; pU[n] = ((lon / (Math.PI * 2)) * TW + TW) % TW; pJ[n] = j0; pF[n] = Math.max(0, Math.min(1, tv - j0));
+      pLit[n] = 0.16 + 0.84 * sm(-0.12, 0.85, x * Lx + y * Ly + z * Lz);
+      pRim[n] = (1 - z) ** 3.4; pTop[n] = Math.max(0, y); pA[n] = a;
+      n++;
+    }
+    draw(performance.now());
+  }
+
+  function paintSphere(shift) {
+    const d = img.data;
+    for (let m = 0; m < n; m++) {
+      let u = pU[m] + shift; u -= Math.floor(u / TW) * TW;
+      const i0 = u | 0, fu = u - i0, i1 = i0 + 1 === TW ? 0 : i0 + 1, r0 = pJ[m] * TW, r1 = r0 + TW, fv = pF[m];
+      const v = (tex[r0 + i0] * (1 - fu) + tex[r0 + i1] * fu) * (1 - fv) + (tex[r1 + i0] * (1 - fu) + tex[r1 + i1] * fu) * fv;
+      const e = v - thr;
+      const land = sm(-0.007, 0.007, e), coast = Math.max(0, 1 - Math.abs(e) / 0.011), up = Math.min(1, Math.max(0, e * 7)), deep = Math.min(1, Math.max(0, -e * 5));
+      // 海：深い藍、陸：やわらかい青紫。海岸線だけ細く光らせる
+      let cr = 22 - 12 * deep, cg = 30 - 15 * deep, cb = 72 - 30 * deep;
+      cr += (70 + 26 * up - cr) * land; cg += (80 + 22 * up - cg) * land; cb += (142 + 20 * up - cb) * land;
+      const lit = pLit[m];
+      cr = cr * lit + 90 * coast * (0.25 + lit); cg = cg * lit + 100 * coast * (0.25 + lit); cb = cb * lit + 140 * coast * (0.25 + lit);
+      const rim = pRim[m], top = pTop[m] * rim;
+      cr += 90 * rim + 110 * top; cg += 110 * rim + 60 * top; cb += 220 * rim + 50 * top;
+      const o = pIdx[m];
+      d[o] = cr; d[o + 1] = cg; d[o + 2] = cb; d[o + 3] = pA[m] * 255;
+    }
+    og.putImageData(img, 0, 0);
+  }
+
+  function desk(t) {
+    const s = Math.max(26, Math.min(44, R * 0.15)) / 70, x0 = cx - 52 * s, y0 = cy - R - 68.5 * s;
+    g.save(); g.translate(x0, y0); g.scale(s, s);
+    g.fillStyle = "#04050b"; g.strokeStyle = "rgba(190,200,255,.5)"; g.lineWidth = 1 / s;
+    for (const [x, y, w, h] of [[38, 22, 58, 7], [44, 29, 4, 40], [86, 29, 4, 40], [40, 38, 52, 10], [8, 34, 26, 5], [8, 6, 4, 30], [10, 39, 3.5, 30], [28, 39, 3.5, 30], [8, 10, 20, 14]]) { g.beginPath(); g.rect(x, y, w, h); g.fill(); g.stroke(); }
+    g.restore();
+    // 机の上に、小さな金の星。あなたの席の印
+    const tw = reduce ? 1 : 0.75 + 0.25 * Math.sin(t / 900);
+    const sx = cx + 15 * s, sy = cy - R - 98 * s, gr = g.createRadialGradient(sx, sy, 0, sx, sy, 14);
+    gr.addColorStop(0, `rgba(255,232,196,${0.95 * tw})`); gr.addColorStop(0.18, `rgba(255,217,160,${0.55 * tw})`); gr.addColorStop(1, "rgba(255,217,160,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(sx, sy, 14, 0, 6.283); g.fill();
+  }
+
+  function draw(t) {
+    if (dirty || !n) return;
+    const pulse = reduce ? 1 : 0.86 + 0.14 * Math.sin(t / 2800);
+    g.clearRect(0, 0, W, H);
+    // 大気の光（外側）
+    let gr = g.createRadialGradient(cx, cy, R * 0.97, cx, cy, R * 1.34);
+    gr.addColorStop(0, `rgba(160,175,255,${0.6 * pulse})`); gr.addColorStop(0.12, `rgba(140,155,255,${0.26 * pulse})`);
+    gr.addColorStop(0.45, `rgba(255,159,179,${0.07 * pulse})`); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    paintSphere(reduce ? TW * 0.2 : (t / 160000) * TW); // 160秒で一周
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    g.drawImage(off, 0, 0, S, rows, cx - R, cy - R, S / k, rows / k);
+    // 光の縁
+    const lg = g.createLinearGradient(cx - R, 0, cx + R, 0);
+    lg.addColorStop(0, "rgba(220,228,255,0)"); lg.addColorStop(0.5, `rgba(235,240,255,${0.85 * pulse})`); lg.addColorStop(1, "rgba(220,228,255,0)");
+    g.strokeStyle = lg; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R - 0.4, Math.PI * 1.04, Math.PI * 1.96); g.stroke();
+    desk(t);
+    // 下端だけ少し沈めて、免責の文字を読みやすく
+    const bg = g.createLinearGradient(0, H - 110, 0, H);
+    bg.addColorStop(0, "rgba(0,0,0,0)"); bg.addColorStop(1, "rgba(0,0,0,.62)");
+    g.fillStyle = bg; g.fillRect(0, H - 110, W, 110);
+  }
+
+  let last = 0, queued = false;
+  const relayout = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; layout(); }); };
+  function frame(t) {
+    if (!$("v-lp").hidden) { if (dirty) layout(); else if (t - last > 32) { last = t; draw(t); } }
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize", relayout);
+  if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(inner);
+  onLP = relayout;
+  layout();
+  if (!reduce) requestAnimationFrame(frame);
+})();
+
+// 席の意味：前の真ん中ほどクラスの目に入りやすい。後ろの端ほど、誰の視界にも入りにくい
+const SEAT_WHY = {
+  1: "一番後ろの窓際。誰の視界にも入りにくい席。まずは、相手の目に入る所まで出ていくのが最初の一歩。",
+  2: "後ろの真ん中寄り。教室全体がよく見えるけど、自分は見られていない席。見ているだけを、一言話すに変えていこう。",
+  3: "教室のど真ん中。みんなの近くにいるけど、誰かの特別にはなっていない。「いい人」の先に、自分の本音を一つ足そう。",
+  4: "前の真ん中。クラスの誰からも見える席。ただ見られているのは盛り上げ役で、素のあなたではない。",
+  5: "前の方の廊下側。前に出ようとしているけど、輪の中心から少しずれている。押すより、相手の話を聞く方が近づける。",
+  6: "後ろ寄りの窓際。一人の方ばかり見ていて、周りが見えていない席。視野を広げると、その人ともうまくいく。",
+  7: "真ん中のすぐ横。中心まで、あと一席。足りないのは、最後に言葉にする一言だけ。",
+};
+function drawSeats(el, me, you, labels) {
+  el.innerHTML = "";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+    const d = document.createElement("div"); d.className = "st"; d.appendChild(document.createElement("i"));
+    const isMe = me && me[0] === r && me[1] === c, isYou = you && you[0] === r && you[1] === c;
+    const named = labels && TYPES.find((x) => x.seat[0] === r && x.seat[1] === c);
+    const lab = (txt) => { const s = document.createElement("span"); s.textContent = txt; d.appendChild(s); };
+    if (isMe) { d.classList.add("me"); lab(isYou ? "2人" : "あなた"); }
+    else if (isYou) { d.classList.add("you"); lab("相手"); }
+    else if (named) { d.classList.add("named"); lab(named.name.replace("型", "")); }
+    el.appendChild(d);
+  }
+}
+
+let inviter = null;
+function readHash() {
+  const m = (location.hash || "").match(/^#t([1-7])$/);
+  inviter = m ? Number(m[1]) : null;
+  const box = $("invite");
+  if (inviter) { box.hidden = false; box.textContent = `「${T(inviter).name}」の人から、相性診断に招待されている。あなたも答えると、2人の相性が出る。`; }
+  else box.hidden = true;
+}
+
+// ===== 設問：縦に並べ、今の問いだけ明るくする =====
+// ===== 振動 =====
+// Androidは振動のリズムをそのまま鳴らす。iPhoneのSafariは振動の機能が無いので、スイッチ部品を押した時の「コツッ」を代わりに使う
+const HAPTIC = {
+  start: [45],                     // 診断をはじめる：ブーン
+  pick: [28, 55, 28],              // 最初の3問：ブブ
+  dot: [22, 60, 22, 60, 110],      // 5段階の問い：ブッ、ブッ、ブー
+};
+const iosTap = (() => {
+  try {
+    const l = document.createElement("label"); l.setAttribute("aria-hidden", "true");
+    l.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none";
+    const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1;
+    l.appendChild(i); document.body.appendChild(l); return l;
+  } catch (e) { return null; }
+})();
+// 押した手ごたえ：ボタンが「ブルン」と揺れ、振動と同じリズムで光の輪が広がり、小さな「コツッ」が鳴る（iPhoneは振動の代わりにこれで伝える）
+let actx = null;
+function tick(strong) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(strong ? 900 : 1500, t0); o.frequency.exponentialRampToValueAtTime(strong ? 300 : 600, t0 + (strong ? 0.09 : 0.04));
+    gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(strong ? 0.09 : 0.06, t0 + 0.004); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + (strong ? 0.12 : 0.05));
+    o.connect(gn).connect(actx.destination); o.start(t0); o.stop(t0 + 0.14);
+  } catch (e) {}
+}
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function ringColor(el) {
+  const v = Number(el.dataset.v);
+  if (el.classList.contains("dot")) return v <= 2 ? "165,180,255" : v >= 4 ? "255,217,160" : "200,200,210";
+  return el.classList.contains("pick") ? "255,217,160" : "245,245,247";
+}
+function feel(el, kind) {
+  buzz(kind);
+  if (!el || !el.animate) return;
+  if (!REDUCE) el.animate([
+    { transform: "scale(1)" }, { transform: "scale(0.86, 1.1)" }, { transform: "scale(1.1, 0.9)" },
+    { transform: "scale(0.96, 1.04)" }, { transform: "scale(1.02, 0.98)" }, { transform: "scale(1)" },
+  ], { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)" });
+  const c = ringColor(el), p = HAPTIC[kind];
+  let at = 0;
+  p.forEach((ms, k) => {
+    if (k % 2 === 0) {
+      const last = k === p.length - 1 && kind === "dot";
+      setTimeout(() => {
+        tick(last || kind === "start");
+        el.animate([{ boxShadow: `0 0 0 0 rgba(${c},.75)` }, { boxShadow: `0 0 0 ${last ? 22 : 12}px rgba(${c},0)` }], { duration: last ? 520 : 300, easing: "ease-out" });
+      }, at);
+    }
+    at += ms;
+  });
+}
+function buzz(kind) {
+  const p = HAPTIC[kind];
+  try { if (navigator.vibrate && navigator.vibrate(p)) return; } catch (e) {}
+  if (!iosTap) return;
+  let at = 0;
+  p.forEach((ms, k) => { if (k % 2 === 0) { setTimeout(() => { try { iosTap.click(); } catch (e) {} }, at); } at += ms; });
+}
+
+let ans = new Array(ITEMS.length).fill(null), cur = 0, veilBusy = false;
+function buildQuiz() {
+  const list = $("qlist"); list.innerHTML = "";
+  ITEMS.forEach((it, i) => {
+    const q = document.createElement("div"); q.className = "q"; q.id = `q${i}`;
+    if (it.kind === "pick") {
+      const p = PRE[it.k];
+      q.innerHTML = `<p class="qt">${p.text}</p><div class="picks" role="radiogroup" aria-label="${p.text}">${p.opts.map((o, v) => `<button class="pick" data-v="${v}" id="q${i}v${v}">${o}</button>`).join("")}</div>`;
+      q.querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => answer(i, Number(b.dataset.v), b)));
+    } else {
+      const text = QS[it.k][0];
+      q.innerHTML = `<p class="qt">${text}</p><div class="scale" role="radiogroup" aria-label="${text}"><span class="end l">ちがう</span>${[1, 2, 3, 4, 5].map((v) => `<button class="dot" data-v="${v}" id="q${i}v${v}" aria-label="${["ちがう", "ややちがう", "どちらでもない", "ややそう", "そう"][v - 1]}"></button>`).join("")}<span class="end r">そう</span></div>`;
+      q.querySelectorAll(".dot").forEach((b) => b.addEventListener("click", () => answer(i, Number(b.dataset.v), b)));
+    }
+    q.addEventListener("click", (e) => { if (!e.target.closest(".dot,.pick") && (ans[i] !== null || i === firstOpen())) focusQ(i); });
+    list.appendChild(q);
+    if (i === NP - 1) { const n = document.createElement("p"); n.className = "qnote"; n.textContent = "ここから24問。好きな人がいなくても、友達や気になった人との関わりで答えて。"; list.appendChild(n); }
+  });
+}
+function firstOpen() { const k = ans.indexOf(null); return k === -1 ? ITEMS.length - 1 : k; }
+function paint() {
+  ITEMS.forEach((_, i) => {
+    const q = $(`q${i}`);
+    q.classList.toggle("active", i === cur);
+    q.classList.toggle("done", ans[i] !== null && i !== cur);
+    q.querySelectorAll(".dot,.pick").forEach((d) => d.classList.toggle("on", Number(d.dataset.v) === ans[i]));
+  });
+  const n = ans.filter((x) => x !== null).length;
+  $("pbar").style.width = `${(n / ITEMS.length) * 100}%`;
+  $("pct").textContent = `${n} / ${ITEMS.length}`;
+  $("finishBox").hidden = n < ITEMS.length;
+}
+function focusQ(i) { cur = i; paint(); $(`q${i}`).scrollIntoView({ behavior: "smooth", block: "center" }); }
+const shownPause = new Set();
+function playVeil(text, then) {
+  const v = $("veil"); $("veilText").textContent = text;
+  v.classList.remove("play"); void v.offsetWidth; v.classList.add("play");
+  veilBusy = true;
+  setTimeout(() => { veilBusy = false; v.classList.remove("play"); then(); }, 2400);
+}
+function answer(i, v, el) {
+  if (veilBusy) return;
+  if (ans[i] === null && i !== firstOpen()) return;
+  const first = ans[i] === null;
+  feel(el, ITEMS[i].kind === "pick" ? "pick" : "dot");
+  ans[i] = v; cur = i; paint();
+  setTimeout(() => {
+    const next = ans.indexOf(null);
+    const go = () => { if (next === -1) { cur = -1; paint(); $("finishBox").scrollIntoView({ behavior: "smooth", block: "center" }); } else focusQ(next); };
+    if (first && PAUSES[i + 1] && !shownPause.has(i + 1) && next === i + 1) { shownPause.add(i + 1); playVeil(PAUSES[i + 1], go); }
+    else go();
+  }, 280);
+}
+function startQuiz() { ans = new Array(ITEMS.length).fill(null); cur = 0; shownPause.clear(); buildQuiz(); show("v-quiz"); paint(); setTimeout(() => focusQ(0), 50); }
+function goHome() { $("veil").classList.remove("play"); veilBusy = false; show("v-lp"); }
+
+function axisScores() {
+  const sum = {}, n = {};
+  AXES.forEach((a) => { sum[a.key] = 0; n[a.key] = 0; });
+  QS.forEach(([, ax, dir], i) => { const v = ans[NP + i] ?? 3; sum[ax] += dir * (v - 3) / 2; n[ax]++; });
+  return AXES.map((a) => sum[a.key] / n[a.key]);
+}
+// 4つの軸の傾きの「向き」が一番近いスタイルを選ぶ。BIASは、でたらめに答えた時に7つが同じくらい出るように合わせた小さな補正
+const BIAS = { 1: 0.134, 2: -0.022, 3: 0.076, 4: -0.185, 5: -0.078, 6: 0.063, 7: 0.011 };
+function nearest(v) {
+  const norm = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0)) || 1e-9;
+  let best = TYPES[0], bs = -Infinity;
+  for (const t of TYPES) { const s = t.p.reduce((acc, x, i) => acc + x * v[i], 0) / (norm(t.p) * norm(v)) + BIAS[t.id]; if (s > bs) { bs = s; best = t; } }
+  return best.id;
+}
+
+function finish() {
+  show("v-load");
+  const ps = [...document.querySelectorAll("#loadLines p")];
+  ps.forEach((p) => p.classList.remove("on"));
+  ps.forEach((p, i) => setTimeout(() => p.classList.add("on"), 250 + i * 650));
+  setTimeout(() => {
+    const v = axisScores(), id = nearest(v);
+    try { localStorage.setItem("houkago_type", String(id)); } catch (e) {}
+    renderResult(id, v);
+  }, 2400);
+}
+
+// 相性：心の距離の感じ方が近いほど合う。揺れる人×離れたくなる人は「追う側と逃げる側」になりやすい
+function compat(a, va, b) {
+  const A = T(a), B = T(b), vb = B.p;
+  const dV = Math.abs(va[1] - vb[1]), dA = Math.abs(va[0] - vb[0]), dM = Math.abs(va[2] - vb[2]);
+  const chase = (va[0] > 0.4 && vb[1] > 0.4) || (vb[0] > 0.4 && va[1] > 0.4);
+  let score = Math.round(92 - dV * 14 - dA * 5 - (chase ? 12 : 0) + (dM >= 0.8 ? 4 : 0) - (a === b ? 3 : 0));
+  score = Math.max(50, Math.min(98, score));
+  const lines = [];
+  if (a === b) lines.push("同じスタイルの2人。言わなくても分かる所が多い。ただ同じ所でつまずくから、どっちかが先に動く役をやろう。");
+  if (dV < 0.6) lines.push("近づきたい距離が似ている。連絡の頻度や会う回数で、すれ違いにくい。");
+  else lines.push("近づきたい距離が違う。近づきたい方は相手の一人の時間を守る。離れたくなる方は、一言だけ気持ちを言葉にする。");
+  if (chase) lines.push("気をつけて。揺れる方が追いかけて、離れたくなる方が逃げる形になりやすい。追うほど遠くなる。");
+  if (dM >= 0.8) lines.push("動く人と待つ人。どっちかが引っぱり、どっちかが受け止める。役割が合えば噛み合う。");
+  lines.push(`あなたが渡せるのは「${A.give}」。相手が持っているのは「${B.give}」。`);
+  return { score, lines };
+}
+
+// 傾きの強さ（0〜1）。0.5の傾きで最大に届くように、弱い傾きほど大きく持ち上げる
+function stretch(a) { return Math.min(1, Math.abs(a) / 0.5) ** 0.6; }
+function pctOf(a) { return 50 + Math.round(stretch(a) * 45); }
+let current = null, curVec = null;
+function renderResult(id, v) {
+  current = id; curVec = v;
+  const t = T(id);
+  $("rType").textContent = t.name;
+  $("rStyle").textContent = t.style;
+  $("rCatch").textContent = t.catch;
+  // 心の地図：横＝距離（左が近づきたい）、縦＝揺れ（上が揺れる）
+  // 平均点は0付近に集まりやすいので、傾きの向きはそのままに、距離を広げて見せる。ほぼ真ん中の人はスタイルの向きに置く
+  let dx = v[1], dy = v[0];
+  if (Math.hypot(dx, dy) < 0.06) { dx = t.p[1]; dy = t.p[0]; }
+  const len = Math.hypot(dx, dy), r = 14 + 22 * stretch(len);
+  const x = 50 + (dx / len) * r, y = 50 - (dy / len) * r;
+  const q = (dy >= 0 ? "t" : "b") + (dx >= 0 ? "r" : "l");
+  document.querySelectorAll("#map .qd").forEach((d) => d.classList.toggle("on", d.dataset.q === q));
+  $("mapDot").style.left = "50%"; $("mapDot").style.top = "50%";
+  $("mapNote").textContent = `心の揺れ ${pctOf(dy)}%（${dy >= 0 ? AXES[0].plus : AXES[0].minus}）、心の距離 ${pctOf(dx)}%（${dx >= 0 ? AXES[1].plus : AXES[1].minus}）。`;
+  $("rBars").innerHTML = [2, 3].map((i) => {
+    const a = AXES[i], xv = v[i], pct = pctOf(xv), plus = xv >= 0, w = stretch(Math.abs(xv)) * 46;
+    const left = plus ? 50 : 50 - w, width = Math.max(w, 2);
+    return `<div class="barrow"><div class="top"><span>${a.name}</span><span><b data-count="${pct}">0</b>%　${plus ? a.plus : a.minus}</span></div>
+      <div class="track"><i data-left="${left}" data-width="${width}" style="left:50%;width:0"></i></div>
+      <div class="poles"><span>${a.minus}</span><span>${a.plus}</span></div></div>`;
+  }).join("");
+  drawSeats($("rSeats"), t.seat, inviter ? T(inviter).seat : null, false);
+  $("rSeatWhy").textContent = SEAT_WHY[id] + (inviter && inviter !== id ? `　相手の${T(inviter).name}は、ピンクの席にいる。` : "");
+  $("rHow").innerHTML = t.how.map((h, i) => `<div><b>${HOW_LB[i]}</b><span>${h}</span></div>`).join("");
+  $("rCore").innerHTML = t.core;
+  $("rSeen").textContent = t.seen;
+  $("rStrength").innerHTML = t.strength.map((s) => `<li>${s}</li>`).join("");
+  $("rGoal").textContent = t.goal;
+  $("rPractice").innerHTML = t.practice.map((s) => `<li><span>${s}</span></li>`).join("");
+  $("rStop").textContent = t.stop;
+  // 今の状況・悩み・性別で、言葉と案内を出し分ける
+  const sex = ans[0] ?? 2, now = ans[1] ?? 0, worry = ans[2] ?? 0;
+  $("rNowTag").textContent = `${PRE[1].opts[now]}　／　${PRE[2].opts[worry]}`;
+  $("rNow").textContent = NOW[now];
+  $("rFirst").textContent = FIRST[worry];
+  const forBoys = sex !== 1 && worry <= 4;
+  if (forBoys) {
+    $("offerLb").textContent = "教室の真ん中に立てなかった男子へ";
+    $("offerTitle").textContent = "モテるまでの地図を、一冊にした。";
+    $("offerBody").textContent = `清潔感と見た目、会話、教室での居場所と異性との接点、自分の世界と余裕、行動の量。モテの土台を5つに分けて、${t.name}の人がどこから始めればいいかを書いた。自分の悩みに合わせた答えがほしい人には、個別の相談も用意している。`;
+    $("offerBtn").textContent = "公開をインスタで待つ";
+    $("offerNote").textContent = "noteは準備中。できたらインスタのプロフィールに置く。";
+  } else if (sex === 1) {
+    $("offerLb").textContent = "女子のあなたへ";
+    $("offerTitle").textContent = "男子の頭の中も、インスタで話している。";
+    $("offerBody").textContent = `${t.name}のあなたが、自分のペースを守りながら人と近づくヒントを、インスタで出していく。気になる人に、この診断を送ってみるのもあり。`;
+    $("offerBtn").textContent = "インスタを見る";
+    $("offerNote").textContent = "";
+  } else {
+    $("offerLb").textContent = "もっと知りたいあなたへ";
+    $("offerTitle").textContent = "このスタイルの続きは、インスタで。";
+    $("offerBody").textContent = `${t.name}のクセを整える練習と、2人の関係で起きやすいすれ違いの話を、インスタで出していく。`;
+    $("offerBtn").textContent = "インスタを見る";
+    $("offerNote").textContent = "";
+  }
+  if (inviter) {
+    const c = compat(id, v, inviter);
+    $("compat").hidden = false;
+    $("cScore").textContent = `${c.score}%`;
+    $("cPair").textContent = `${t.name} × ${T(inviter).name}`;
+    $("cText").innerHTML = c.lines.map((s) => `<li>${s}</li>`).join("");
+  } else $("compat").hidden = true;
+  ["copybox", "storyimg", "imgnote"].forEach((k) => ($(k).hidden = true));
+  $("toast").textContent = "";
+  show("v-result");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $("mapDot").style.left = `${x}%`; $("mapDot").style.top = `${y}%`;
+    document.querySelectorAll("#rBars i").forEach((el) => { el.style.left = el.dataset.left + "%"; el.style.width = el.dataset.width + "%"; });
+    document.querySelectorAll("#rBars [data-count]").forEach((el) => {
+      const to = Number(el.dataset.count), t0 = performance.now();
+      const step = (now) => { const k = Math.min(1, (now - t0) / 900); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }));
+}
+
+function shareUrl() { return `${SHARE_BASE || location.origin + location.pathname}#t${current}`; }
+async function shareLink() {
+  const url = shareUrl();
+  const text = `放課後の座席診断、私の恋愛スタイルは「${T(current).name}」だった。あなたもやってみて、相性見せて`;
+  try { if (navigator.share) { await navigator.share({ title: "放課後の座席診断", text, url }); $("toast").textContent = "送る画面を開いた。"; return; } } catch (e) {}
+  const full = `${text}\n${url}`;
+  try { await navigator.clipboard.writeText(full); $("toast").textContent = "リンクをコピーした。インスタのDMかLINEに貼って送ってみて。"; }
+  catch (e) { const b = $("copybox"); b.hidden = false; b.value = full; b.focus(); b.select(); $("toast").textContent = "下の文を全部コピーして、DMかLINEに貼って送ってみて。"; }
+}
+
+async function makeImage() {
+  const t = T(current);
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 520; i++) { const r = Math.random() ** 3 * 2.6 + 0.6; g.fillStyle = `rgba(255,255,255,${Math.random() * 0.7 + 0.2})`; g.beginPath(); g.arc(Math.random() * W, Math.random() * H * 0.82, r, 0, 6.283); g.fill(); }
+  const cx = W / 2, cy = H + 1500, R = 1900;
+  g.save(); g.shadowColor = "rgba(140,150,255,.7)"; g.shadowBlur = 90; g.fillStyle = "#0b0c18"; g.beginPath(); g.arc(cx, cy, R, 0, 6.283); g.fill(); g.restore();
+  g.strokeStyle = "rgba(165,180,255,.8)"; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R, Math.PI * 1.3, Math.PI * 1.7); g.stroke();
+  const font = (w, s) => `${w} ${s}px -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif`;
+  g.textAlign = "center";
+  g.fillStyle = "#ffd9a0"; g.font = font(700, 42); g.fillText("放課後の座席診断", cx, 250);
+  g.fillStyle = "#f5f5f7"; g.font = font(700, 56); g.fillText("私の恋愛スタイルは", cx, 410);
+  const grad = g.createLinearGradient(140, 0, W - 140, 0); grad.addColorStop(0, "#ffd9a0"); grad.addColorStop(0.5, "#ff9fb3"); grad.addColorStop(1, "#a5b4ff");
+  g.fillStyle = grad; g.font = font(800, t.name.length > 5 ? 128 : 150); g.fillText(t.name, cx, 590);
+  g.fillStyle = "#f5f5f7"; g.font = font(600, 44);
+  let line = "", y = 740; const maxW = W - 200;
+  for (const ch of t.style) { if (g.measureText(line + ch).width > maxW) { g.fillText(line, cx, y); line = ch; y += 66; } else line += ch; }
+  g.fillText(line, cx, y);
+  y += 120; g.font = font(600, 34);
+  AXES.forEach((a, i) => { const xv = curVec[i], pct = pctOf(xv); g.fillStyle = "#86868b"; g.fillText(`${a.name}　${pct}%　${xv >= 0 ? a.plus : a.minus}`, cx, y + i * 62); });
+  g.fillStyle = "#ff9fb3"; g.font = font(800, 54); g.fillText("あなたは何型？相性見せて", cx, 1520);
+  g.fillStyle = "#f5f5f7"; g.font = font(700, 38); g.fillText(IG, cx, 1600);
+  const img = $("storyimg"); img.src = cv.toDataURL("image/png"); img.hidden = false; $("imgnote").hidden = false;
+}
+
+document.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => { feel(b, "start"); setTimeout(startQuiz, 260); }));
+// どのボタンも、押したら「ブルン」・光・音・振動を返す
+const tap = (fn, kind = "pick", wait = 0) => (e) => { feel(e.currentTarget, kind); wait ? setTimeout(fn, wait) : fn(); };
+document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", tap(goHome, "pick", 200)));
+$("seeResult").addEventListener("click", tap(finish, "start", 260));
+$("again").addEventListener("click", tap(startQuiz, "start", 260));
+$("again2").addEventListener("click", tap(startQuiz, "start", 260));
+$("share").addEventListener("click", tap(shareLink));
+$("mkimg").addEventListener("click", tap(makeImage));
+$("offerBtn").addEventListener("click", (e) => feel(e.currentTarget, "pick"));
+addEventListener("hashchange", readHash);
+readHash();
+show("v-lp");
+</script>
+
+</body>
+</html>
