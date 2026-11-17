@@ -7,6 +7,7 @@
 <meta name="description" content="27問・3分で分かる、あなたの恋愛スタイル。7つのタイプと、友達との相性。">
 <meta name="theme-color" content="#000000">
 <style>html,body{margin:0;background:#000}[hidden]{display:none!important}</style>
+<script data-goatcounter="https://kyoshitsu-sanbou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -701,11 +702,21 @@ function drawSeats(el, me, you, labels) {
   }
 }
 
+// ===== 数える（GoatCounter：クッキーなし・個人情報なし。どこで人が離れるかだけを見る） =====
+function track(name, title, tries = 0) {
+  try {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true });
+    else if (tries < 20) setTimeout(() => track(name, title, tries + 1), 500); // 数える仕組みの読み込みを最大10秒待つ
+  } catch (e) {}
+}
+let invitedCounted = false;
+
 let inviter = null;
 function readHash() {
   const m = (location.hash || "").match(/^#t([1-7])$/);
   inviter = m ? Number(m[1]) : null;
   const box = $("invite");
+  if (inviter && !invitedCounted) { invitedCounted = true; track("invited", "相性リンクから来た"); }
   if (inviter) { box.hidden = false; box.textContent = `「${T(inviter).name}」の人から、相性診断に招待されている。あなたも答えると、2人の相性が出る。`; }
   else box.hidden = true;
 }
@@ -825,7 +836,7 @@ function answer(i, v, el) {
     else go();
   }, 280);
 }
-function startQuiz() { ans = new Array(ITEMS.length).fill(null); cur = 0; shownPause.clear(); buildQuiz(); show("v-quiz"); paint(); setTimeout(() => focusQ(0), 50); }
+function startQuiz() { track("start", "診断をはじめた"); ans = new Array(ITEMS.length).fill(null); cur = 0; shownPause.clear(); buildQuiz(); show("v-quiz"); paint(); setTimeout(() => focusQ(0), 50); }
 function goHome() { $("veil").classList.remove("play"); veilBusy = false; show("v-lp"); }
 
 function axisScores() {
@@ -877,6 +888,7 @@ function stretch(a) { return Math.min(1, Math.abs(a) / 0.5) ** 0.6; }
 function pctOf(a) { return 50 + Math.round(stretch(a) * 45); }
 let current = null, curVec = null;
 function renderResult(id, v) {
+  track("result", "結果まで行った"); track("type-" + id, "結果：" + T(id).name);
   current = id; curVec = v;
   const t = T(id);
   $("rType").textContent = t.name;
@@ -956,6 +968,7 @@ function renderResult(id, v) {
 
 function shareUrl() { return `${SHARE_BASE || location.origin + location.pathname}#t${current}`; }
 async function shareLink() {
+  track("share", "相性リンクを送った");
   const url = shareUrl();
   const text = `放課後の座席診断、私の恋愛スタイルは「${T(current).name}」だった。あなたもやってみて、相性見せて`;
   try { if (navigator.share) { await navigator.share({ title: "放課後の座席診断", text, url }); $("toast").textContent = "送る画面を開いた。"; return; } } catch (e) {}
@@ -965,6 +978,7 @@ async function shareLink() {
 }
 
 async function makeImage() {
+  track("image", "画像を作った");
   const t = T(current);
   try { await document.fonts.ready; } catch (e) {}
   const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -1000,11 +1014,10 @@ $("again").addEventListener("click", tap(startQuiz, "start", 260));
 $("again2").addEventListener("click", tap(startQuiz, "start", 260));
 $("share").addEventListener("click", tap(shareLink));
 $("mkimg").addEventListener("click", tap(makeImage));
-$("offerBtn").addEventListener("click", (e) => feel(e.currentTarget, "pick"));
+$("offerBtn").addEventListener("click", (e) => { feel(e.currentTarget, "pick"); track("offer", "結果ページのボタンを押した"); });
 addEventListener("hashchange", readHash);
 readHash();
 show("v-lp");
 </script>
-
 </body>
 </html>
