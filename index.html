@@ -930,19 +930,22 @@ function renderResult(id, v) {
     $("offerLb").textContent = "教室の真ん中に立てなかった男子へ";
     $("offerTitle").textContent = "モテるまでの地図を、一冊にした。";
     $("offerBody").textContent = `清潔感と見た目、会話、教室での居場所と異性との接点、自分の世界と余裕、行動の量。モテの土台を5つに分けて、${t.name}の人がどこから始めればいいかを書いた。自分の悩みに合わせた答えがほしい人には、個別の相談も用意している。`;
-    $("offerBtn").textContent = "公開をインスタで待つ";
-    $("offerNote").textContent = "noteは準備中。できたらインスタのプロフィールに置く。";
+    $("offerBtn").textContent = "noteを読む（330円）";
+    $("offerBtn").href = "https://note.com/kyoshitsu_sanbou/n/nddb1661e8f2c";
+    $("offerNote").textContent = "";
   } else if (sex === 1) {
     $("offerLb").textContent = "女子のあなたへ";
     $("offerTitle").textContent = "男子の頭の中も、インスタで話している。";
     $("offerBody").textContent = `${t.name}のあなたが、自分のペースを守りながら人と近づくヒントを、インスタで出していく。気になる人に、この診断を送ってみるのもあり。`;
     $("offerBtn").textContent = "インスタを見る";
+    $("offerBtn").href = "https://www.instagram.com/kyoshitsu_sanbou/";
     $("offerNote").textContent = "";
   } else {
     $("offerLb").textContent = "もっと知りたいあなたへ";
     $("offerTitle").textContent = "このスタイルの続きは、インスタで。";
     $("offerBody").textContent = `${t.name}のクセを整える練習と、2人の関係で起きやすいすれ違いの話を、インスタで出していく。`;
     $("offerBtn").textContent = "インスタを見る";
+    $("offerBtn").href = "https://www.instagram.com/kyoshitsu_sanbou/";
     $("offerNote").textContent = "";
   }
   if (inviter) {
