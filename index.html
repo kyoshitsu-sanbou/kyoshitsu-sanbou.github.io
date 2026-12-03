@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>放課後の座席診断｜あなたの恋愛スタイル</title>
-<meta name="description" content="27問・3分で分かる、あなたの恋愛スタイル。7つのタイプと、友達との相性。">
+<meta name="description" content="33問・4分で分かる、あなたの恋愛スタイル。13のタイプと、友達との相性。">
 <meta name="theme-color" content="#000000">
 <style>html,body{margin:0;background:#000}[hidden]{display:none!important}</style>
 <script data-goatcounter="https://kyoshitsu-sanbou.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -129,6 +129,9 @@ p { margin: 0; }
 .dot.on[data-v="4"], .dot.on[data-v="5"] { background: var(--gold); box-shadow: 0 0 18px rgba(255,217,160,.6); }
 .dot.on[data-v="3"] { background: #6e6e76; }
 @media (max-width: 420px) { .scale .end { font-size: 13px; } .dot[data-v="1"], .dot[data-v="5"] { width: 46px; height: 46px; } .dot[data-v="2"], .dot[data-v="4"] { width: 36px; height: 36px; } }
+.na { appearance: none; cursor: pointer; font: 600 13px/1.3 var(--font); color: var(--dim); background: transparent; border: 0; border-radius: 980px; padding: 8px 14px; box-shadow: inset 0 0 0 1px #3a3a40; margin-top: 4px; }
+.na:hover { color: var(--text); }
+.na.on { background: #6e6e76; color: #fff; box-shadow: none; }
 .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 34em; }
 .pick { appearance: none; cursor: pointer; font: 600 16px/1.3 var(--font); color: var(--text); background: transparent; border-radius: 980px; padding: 12px 18px;
   box-shadow: inset 0 0 0 1.5px var(--faint); transition: background .2s, box-shadow .2s, color .2s; }
@@ -222,14 +225,14 @@ footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: 
       <p class="eyebrow rise">放課後の座席診断</p>
       <h1 class="headline rise d1"><span>あの人を</span><span>好きになった日、</span><br><span>あなたは</span><span>どの席にいた？</span></h1>
       <ul class="points rise d2">
-        <li>27の問いで、あなたの恋愛スタイルを測る</li>
+        <li>33の問いで、あなたの恋愛スタイルを測る</li>
         <li>どう好きになり、どこでつまずくか</li>
         <li>そして、どう変われるか</li>
       </ul>
       <div id="invite" class="invite" hidden></div>
       <div class="cta rise d3">
         <button class="btn" data-start>診断をはじめる</button>
-        <p class="facts">無料<i>·</i>約3分<i>·</i>登録なし<i>·</i>名前も連絡先も聞かない</p>
+        <p class="facts">無料<i>·</i>約4分<i>·</i>登録なし<i>·</i>名前も連絡先も聞かない</p>
       </div>
     </div>
     <p class="disclaimer">遊びと自己理解のための診断です。医療や心理の検査ではありません。答えはどこにも送りません。</p>
@@ -262,6 +265,9 @@ footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: 
       <h1 class="r-type glowtext" id="rType"></h1>
       <p class="r-style" id="rStyle"></p>
       <p class="sub" id="rCatch" style="max-width:24em"></p>
+      <p class="sub" id="rAlt" style="max-width:26em;font-size:15px" hidden></p>
+      <p class="sub" id="rNowNote" style="max-width:26em;font-size:15px;color:var(--gold)" hidden></p>
+      <p class="sub" id="rWeak" style="max-width:26em;font-size:15px;color:var(--gold)" hidden></p>
     </section>
     <div class="grid">
       <div class="tile">
@@ -279,6 +285,7 @@ footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: 
       <div class="tile"><span class="lb">動き方</span><div style="display:flex;flex-direction:column;gap:22px" id="rBars"></div>
         <div style="border-top:1px solid #26262c;padding-top:16px;display:flex;flex-direction:column;gap:6px"><span class="lb">教室の中の、あなたの席</span><p class="seat-how">教室を上から見た図。点の1つ1つが席で、上が黒板。そのスタイルの人が、クラスの中でいがちな場所に光っている。</p><div class="sky-room"><div class="board">黒板</div><div class="stars-grid" id="rSeats"></div><div class="side"><span>窓側</span><span>廊下側</span></div></div><p class="seat-why" id="rSeatWhy"></p></div>
       </div>
+      <div class="tile span2" id="whyTile"><span class="lb">なぜ、このタイプか</span><ul class="plain" id="rWhy"></ul><p style="color:var(--dim);font-size:13px">あなたの答えの中で、このタイプに一番強く効いたもの。</p></div>
       <div class="tile span2"><span class="lb">あなたの恋愛スタイル</span><div class="how" id="rHow"></div></div>
       <div class="tile span2"><span class="lb">まだ言葉になっていない気持ち</span><p class="core" id="rCore"></p></div>
       <div class="tile"><span class="lb">相手からは、こう見えている</span><p style="font-size:19px;font-weight:600;line-height:1.65" id="rSeen"></p></div>
@@ -297,11 +304,18 @@ footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: 
         <p style="font-size:19px;font-weight:600;line-height:1.7" id="rNow"></p>
         <div style="border-top:1px solid #26262c;padding-top:16px;display:flex;flex-direction:column;gap:6px"><span class="lb">あなたの悩みの、最初の一歩</span><p style="font-size:19px;font-weight:600;line-height:1.7" id="rFirst"></p></div>
       </div>
+      <div class="tile span2" id="hitTile">
+        <span class="lb">当たってた？</span>
+        <div class="row" style="flex-wrap:wrap;gap:10px"><button class="btn ghost" type="button" data-hit="1">めっちゃ当たってた</button><button class="btn ghost" type="button" data-hit="2">まあまあ</button><button class="btn ghost" type="button" data-hit="3">外れてた</button></div>
+        <p style="color:var(--dim);font-size:13px" id="hitNote">押した数だけを数えて、診断を直すのに使います（答えの中身は送りません）。</p>
+      </div>
       <div class="tile span2" id="offer">
         <span class="lb" id="offerLb"></span>
         <p class="big" style="font-size:clamp(22px,3.4vw,28px)" id="offerTitle"></p>
         <p style="font-size:17px;color:#d2d2d7;line-height:1.7" id="offerBody"></p>
-        <div class="row" style="align-items:center"><a class="btn" href="https://www.instagram.com/kyoshitsu_sanbou/" target="_blank" rel="noopener" id="offerBtn">インスタで公開を待つ</a></div>
+        <div class="row" style="align-items:center;flex-wrap:wrap;gap:10px"><a class="btn" href="https://www.instagram.com/kyoshitsu_sanbou/" target="_blank" rel="noopener" id="offerBtn">インスタで公開を待つ</a><button class="btn" type="button" id="offerCopy" hidden>タイプ名をコピー</button></div>
+        <p style="color:#d2d2d7;font-size:15px;line-height:1.7" id="offerSteps" hidden></p>
+        <a href="https://note.com/kyoshitsu_sanbou/n/nddb1661e8f2c" target="_blank" rel="noopener" id="offerNoteLink" style="color:var(--dim);font-size:13px" hidden>先に地図（330円のnote）を読みたい人はこちら</a>
         <p style="color:var(--dim);font-size:13px" id="offerNote"></p>
       </div>
       <div class="tile span2" id="compat" hidden>
@@ -330,6 +344,9 @@ footer { padding-block: 40px 60px; color: var(--dim); font-size: 12px; display: 
 </footer>
 
 <script>
+// エルメのQRコードアクション「診断から」のURL（12/3作成。ここから入ると「診断から」タグが付き、全部入りのステップは動かない）
+const LINE_URL = "https://s.lmes.jp/landing-qr/2012747330-1j536Gxh?uLand=CyyVVm";
+let LAST_TYPE = "";
 const SHARE_BASE = ""; // 公開したら、ここに診断ページのURLを入れる
 const IG = "@kyoshitsu_sanbou";
 
@@ -339,6 +356,7 @@ const AXES = [
   { key: "V", name: "心の距離", plus: "近づくと離れたくなる", minus: "近づきたい" },
   { key: "M", name: "動き出し", plus: "自分から動く", minus: "待つ" },
   { key: "O", name: "本音", plus: "言葉にして出す", minus: "しまっておく" },
+  { key: "S", name: "自分への信頼", plus: "自分を信じている", minus: "自信が持てない" },
 ];
 
 // 最初の3問（選ぶ問い）。結果の「今のあなたへ」と案内の出し分けに使う。スタイルの判定には使わない
@@ -348,38 +366,45 @@ const PRE = [
   { key: "worry", text: "いちばん近い悩みは？", opts: ["人と話すこと自体が怖い", "人とは話せるけど、異性と話せない", "教室での立ち位置に自信がない", "見た目や清潔感に自信がない", "好きな人との距離の縮め方が分からない", "付き合ってからの関係に悩んでいる"] },
 ];
 
-// 24の問い：[文, 軸, 向き(+1なら「そう」で＋側)]。恋愛の経験がなくても、友達や気になった人との関わりで答えられる文にしている
+// 30の問い：[文, 軸, 向き(+1なら「そう」で＋側)]。5つの軸×6問。どの軸も「そう」で＋が3問・−が3問にそろえて、「そう」を押しやすい子でも偏らないようにしている
+// 恋愛の経験がなくても、教室・LINE・友達との場面で答えられる文にしている
 const QS = [
-  ["LINEの返信が遅いと、「嫌われたかも」と考えてしまう", "A", 1],
-  ["友達でも、仲が深まりすぎると一人になりたくなる", "V", 1],
-  ["気になる人ができたら、すぐ何か行動したくなる", "M", 1],
+  ["LINEが既読のまま返ってこないと、何をしていても気になる", "A", 1],
+  ["毎日LINEが続くと、だんだん面倒になってくる", "V", 1],
+  ["気になる人には、自分から話題を振る", "M", 1],
   ["嫌なことがあっても、表では笑ってしまう", "O", -1],
-  ["相手の機嫌が悪いと、自分のせいかと不安になる", "A", 1],
-  ["困った時は、人に頼るより自分で何とかしたい", "V", 1],
-  ["話しかける前に、頭の中で何回も練習する", "M", -1],
-  ["好きなものの話になると、つい熱く語ってしまう", "O", 1],
-  ["人の気持ちを、わりと信じて待てる", "A", -1],
+  ["「どうせ自分なんか」と思うことがよくある", "S", -1],
+  ["返事が来なくても、自分の一日は普通に過ごせる", "A", -1],
   ["仲のいい人とは、毎日でも話したい", "V", -1],
   ["「いける」と確信が持てるまで、自分からは動けない", "M", -1],
-  ["自分の意見より、相手が求めていそうな答えを言いがちだ", "O", -1],
-  ["気になる人ができると、その人のことで頭がいっぱいになる", "A", 1],
+  ["うれしい時は、「うれしい」と言葉にして伝える", "O", 1],
+  ["自分には、人に好かれる所があると思う", "S", 1],
+  ["相手の返事がそっけないと、「何かしたかな」と考え込む", "A", 1],
   ["人から好意を向けられすぎると、少し引いてしまう", "V", 1],
-  ["気になる人には、自分から話題を振る", "M", 1],
-  ["気持ちは、言葉にしないと伝わらないと思う", "O", 1],
-  ["自分が大事にされているか、確かめたくなる時がある", "A", 1],
-  ["人と過ごすより、自分の時間を優先しがちだ", "V", 1],
-  ["動いて失敗した後悔より、動かなかった後悔の方が多い", "M", -1],
+  ["遊びに誘うのは、だいたい自分の方だ", "M", 1],
   ["弱いところを見せるくらいなら、ふざけてごまかす", "O", -1],
-  ["返事が来なくても、自分の一日は普通に過ごせる", "A", -1],
+  ["褒められても、素直に受け取れない", "S", -1],
+  ["少し冷たくされても、「たまたまかな」と流せる", "A", -1],
   ["落ち込んだ時は、誰かにそばにいてほしい", "V", -1],
-  ["誘いを断られても、わりとすぐ立ち直れる", "M", 1],
-  ["「本当はどう思ってるの？」と聞かれると、困る", "O", -1],
+  ["話しかける前に頭の中で練習して、結局話しかけないことがある", "M", -1],
+  ["嫌なことをされたら、その場で相手に言える", "O", 1],
+  ["人と比べて落ち込むことは、あまりない", "S", 1],
+  ["好きな人が他の人と楽しそうに話していると、一日引きずる", "A", 1],
+  ["仲良くなるほど、一人の時間が欲しくなる", "V", 1],
+  ["気になる人ができたら、すぐ何か行動したくなる", "M", 1],
+  ["自分の意見より、相手が求めていそうな答えを言いがちだ", "O", -1],
+  ["自分が好かれるとは、あまり思えない", "S", -1],
+  ["相手の気持ちは、わりと信じて待てる", "A", -1],
+  ["好きな人とは、何でも話せる関係になりたい", "V", -1],
+  ["相手から来てくれるのを、待つことが多い", "M", -1],
+  ["悩みがある時は、友達に相談できる", "O", 1],
+  ["自分の見た目や話し方に、わりと自信がある", "S", 1],
 ];
-// 全部の問いの並び（選ぶ問い3つ → 5段階の問い24）
+// 全部の問いの並び（選ぶ問い3つ → 5段階の問い30）
 const ITEMS = [...PRE.map((p, k) => ({ kind: "pick", k })), ...QS.map((q, k) => ({ kind: "scale", k }))];
 const NP = PRE.length;
 // 区切りの一言（キーはITEMSの位置）
-const PAUSES = { 3: "ここから24問。好きな人がいなくても大丈夫。友達や、気になった人との関わりで答えて。", 9: "ここまでで、あなたの心の揺れ方が見えてきた。", 15: "半分。ここから少し、答えにくい問いが増える。", 21: "あと6問で、あなたの星が決まる。" };
+const PAUSES = { 3: "ここから30問。好きな人がいなくても大丈夫。答えようがない問いは「経験がない」を押していい。", 11: "ここまでで、あなたの心の揺れ方が見えてきた。", 18: "半分。ここから少し、答えにくい問いが増える。", 27: "あと6問で、あなたの星が決まる。" };
 
 // 今の状況ごとの言葉
 const NOW = [
@@ -397,12 +422,12 @@ const FIRST = [
   "教室での立ち位置は、急には変わらない。でも一人と仲良くなるだけで、居場所は広がる。話しやすい一人を決めて、毎日一言話そう。",
   "見た目は、一番早く変えられる所だ。髪・眉・肌・服のしわ。まず清潔感から。お金をかけるより、毎日の手入れが先だ。",
   "距離の縮め方が分からない時は、相手の話を聞く時間を増やすのが先。相手が好きに話せる人になれば、距離は自然に縮まる。",
-  "付き合ってからの悩みは、2人で話せないことから大きくなる。責める言い方ではなく、「私はこう感じた」で一つだけ伝えてみよう。",
+  "付き合ってからの悩みは、2人で話せないことから大きくなる。責める言い方ではなく、「自分はこう感じた」で一つだけ伝えてみよう。",
 ];
 
-// 7つの席。p＝4つの軸の典型（揺れ, 距離, 動き出し, 本音）
+// 10の席。p＝5つの軸の典型（揺れ, 距離, 動き出し, 本音, 自分への信頼）
 const TYPES = [
-  { id: 1, name: "透明人間型", p: [0.5, 0.6, -1, -0.7], seat: [4, 0], stage: 0,
+  { id: 1, name: "透明人間型", p: [0.5, 0.2, -1, -0.6, -1], seat: [4, 0],
     style: "近づきたいのに、怖くて自分を消すスタイル",
     catch: "好きになっても、まだ相手の世界に存在していない。",
     how: ["遠くから少しずつ。気づいたら好きになっている", "目で追うだけで、自分からは何もしない", "嫌われないように気をつかいすぎて、本音を言えずに疲れる", "何も言わずに、静かに距離を取る"],
@@ -412,7 +437,7 @@ const TYPES = [
     goal: "「自分はここにいていい」と思えたまま、好きな人のそばにいられる。",
     practice: ["毎日一回、誰かに自分から挨拶する", "好きな人と目が合ったら、そらさずに1秒待つ", "自分の好きなものを一つ、人に話す"],
     stop: "「どうせ自分なんか」と、先に結論を出すこと", give: "静かに話を聞ける落ち着き" },
-  { id: 2, name: "観察者型", p: [-0.3, 0.9, -0.8, -0.2], seat: [4, 3], stage: 1,
+  { id: 2, name: "観察者型", p: [-0.3, 0.9, -0.8, -0.3, -0.2], seat: [4, 3],
     style: "一人が楽で、心の扉を閉めたまま見ているスタイル",
     catch: "誰よりも見えているのに、一歩も動いていない。",
     how: ["相手を観察して、頭で好きになる", "分析ばかりで、動く前に一日が終わる", "相手が近づきすぎると、息苦しくなる", "話し合いを避けて、一人で結論を出す"],
@@ -422,7 +447,7 @@ const TYPES = [
     goal: "自分の世界を持ったまま、その中に相手を入れられる。",
     practice: ["分析を一つやめて、相手に一言だけ聞く", "自分の考えを一つ、相手に話す", "「楽しかった」を言葉で伝える"],
     stop: "頭の中だけで答えを出すこと", give: "相手の小さな変化に気づく目" },
-  { id: 3, name: "いい人止まり型", p: [0.7, -0.5, -0.2, -1], seat: [2, 2], stage: 2,
+  { id: 3, name: "いい人止まり型", p: [0.6, -0.5, -0.1, -1, -0.5], seat: [2, 2],
     style: "嫌われたくなくて、自分を消して合わせるスタイル",
     catch: "誰とでも話せる。でも恋愛の候補には入っていない。",
     how: ["仲良くなった人を、だんだん好きになる", "相手に合わせ続けて、自分の色が消える", "不満をため込み、ある日急に限界が来る", "自分が悪かったと、先に謝ってしまう"],
@@ -430,9 +455,9 @@ const TYPES = [
     seen: "相手からは「安心できるけど、ドキッとしない人」。悪い印象は一つもない。だからこそ、特別にもならない。",
     strength: ["一緒にいる人を安心させる空気", "相手の話に合わせるのがうまい", "敵を作らない"],
     goal: "相手を大切にしながら、自分の意見もちゃんと言える。",
-    practice: ["1日1回、「私はこっちがいい」と自分で選ぶ", "自分の好きなものの話をする", "頼まれごとを一回、断ってみる"],
+    practice: ["1日1回、「自分はこっちがいい」と自分で選ぶ", "自分の好きなものの話をする", "頼まれごとを一回、断ってみる"],
     stop: "「なんでもいいよ」と言うこと", give: "一緒にいて安心できる空気" },
-  { id: 4, name: "盛り上げ役型", p: [-0.4, 0.6, 0.9, -0.6], seat: [0, 2], stage: 1,
+  { id: 4, name: "盛り上げ役型", p: [-0.3, 0.6, 0.9, -0.7, 0.3], seat: [0, 2],
     style: "楽しさで近づき、本気になると離れるスタイル",
     catch: "クラスの真ん中にいる。だからこそ恋が始まらない。",
     how: ["一緒に騒げる人を好きになる", "いじりとノリで接して、本気を隠す", "真剣な話になると、茶化して逃げる", "笑ってごまかして、話し合わない"],
@@ -442,7 +467,7 @@ const TYPES = [
     goal: "楽しさと本気の両方を、同じ人に見せられる。",
     practice: ["好きな人にだけ、いじりなしで話す", "真面目な話を一回、最後まで聞く", "「ありがとう」を照れずに言う"],
     stop: "大事な話を、笑いで終わらせること", give: "場を明るくする力" },
-  { id: 5, name: "空回り型", p: [0.8, -0.7, 1, 0.8], seat: [1, 4], stage: 1,
+  { id: 5, name: "空回り型", p: [0.8, -0.6, 1, 0.8, -0.3], seat: [1, 4],
     style: "不安が先に走って、追いかけすぎるスタイル",
     catch: "好きになった瞬間、アクセル全開で相手を置いていく。",
     how: ["一瞬で好きになる", "毎日連絡して、すぐに距離を詰める", "大事にされているか、何度も確かめたくなる", "返事を急かして、相手を追い詰める"],
@@ -452,7 +477,7 @@ const TYPES = [
     goal: "好きな気持ちのまま、相手のペースを待てる。",
     practice: ["LINEを送る前に、1時間置く", "相手から来た話題に乗る回数を増やす", "不安になったら、恋愛以外のことを一つやる"],
     stop: "返事が来る前の、もう一通", give: "迷わず動ける行動力" },
-  { id: 6, name: "一途すぎ型", p: [1, -1, 0.3, 0.1], seat: [3, 1], stage: 2,
+  { id: 6, name: "一途すぎ型", p: [1, -1, 0.2, 0.2, -0.6], seat: [3, 1],
     style: "相手に全部を預けて、世界が揺れるスタイル",
     catch: "一人に全部を賭けて、自分の毎日を失っている。",
     how: ["一人を、深く好きになる", "相手が一日の中心になる", "相手の予定や気持ちばかり気にして、自分が消える", "不安で眠れず、何度も確かめる"],
@@ -462,7 +487,7 @@ const TYPES = [
     goal: "相手がいなくても、自分の毎日がちゃんと立っている。",
     practice: ["恋愛以外で、本気になれることを一つ決める", "トーク履歴を読み返さない日を作る", "友達との時間を、週に一回は守る"],
     stop: "返信の速さで、相手の気持ちを測ること", give: "まっすぐ大切にする気持ち" },
-  { id: 7, name: "あと一歩型", p: [0.4, 0.1, -0.9, 0.3], seat: [2, 4], stage: 3,
+  { id: 7, name: "あと一歩型", p: [0.3, -0.1, -0.9, 0.2, 0.2], seat: [2, 4],
     style: "近くまで行けるのに、最後に踏み出せないスタイル",
     catch: "いい感じなのに、最後の一言だけが言えない。",
     how: ["自然に仲良くなって、好きになる", "いい関係を壊したくなくて、今のままを選ぶ", "大事なことほど言えずに、相手を待たせる", "気まずくなるのが怖くて、話を先に延ばす"],
@@ -472,6 +497,67 @@ const TYPES = [
     goal: "関係を大切にしたまま、前に進む一言を言える。",
     practice: ["「今度あそこ行こうよ」を一回だけ言う", "自分の気持ちを、1割だけ言葉にする", "言う日を、自分で先に決める"],
     stop: "「もう少し仲良くなってから」と延ばすこと", give: "自然に仲良くなれる距離感" },
+  { id: 8, name: "自然体型", p: [-0.8, -0.7, 0.5, 0.7, 0.9], seat: [1, 2],
+    style: "自分を保ったまま、人に近づけるスタイル",
+    catch: "土台はもうある。足りないのは、経験の数と動く順番だけ。",
+    how: ["話していくうちに、自然に好きになる", "自分から誘えるし、相手のペースも見られる", "近くなっても、自分の時間も相手の時間も大切にできる", "気まずくなっても、話し合って戻れる"],
+    core: "あなたは、恋愛が苦手なんじゃない。<em>自分を大きく見せる必要がない</em>から、焦っていないだけだ。ただ、落ち着いている分「そのうち何とかなる」で、動く日を先に延ばしやすい。",
+    seen: "相手からは「一緒にいて楽な人」。安心はされている。でも気持ちを言葉にしないと、「友達として楽な人」で止まることもある。",
+    strength: ["一緒にいる相手を楽にできる", "断られても、自分の価値まで落とさない", "気持ちを素直に言える"],
+    goal: "落ち着いたまま、ここぞという時に一歩先に出られる。",
+    practice: ["相手のことを一つ、深く聞く質問をする", "「楽しかった」「また話したい」を、その日のうちに言う", "次に会う約束を、自分から日にちまで決める"],
+    stop: "「そのうち何とかなる」と、動く日を決めないこと", give: "一緒にいて楽になる安心感" },
+  { id: 9, name: "すぐ冷める型", p: [-0.3, 0.9, 0.6, 0.3, 0.5], seat: [1, 5],
+    style: "追いかけている時が一番熱く、近づかれると冷めるスタイル",
+    catch: "振り向かれた瞬間に、気持ちが冷めていく。",
+    how: ["手が届かなそうな人を、一気に好きになる", "追いかけている間は、誰よりも本気", "相手が好きになってくれると、急に重く感じる", "理由をつけて、自分から離れる"],
+    core: "あなたが好きなのは、相手そのものじゃない。<em>「手に入るか分からない」というドキドキ</em>だ。近くなると、相手の本気に応えきれない自分が見えそうで、先に「冷めた」ことにしている。",
+    seen: "相手からは「最初はすごく熱かったのに、急に冷たくなった人」。相手の中に、理由の分からない傷が残っている。",
+    strength: ["好きになった時の行動力", "人を惹きつける最初の勢い", "自分の気持ちに正直"],
+    goal: "ドキドキが落ち着いた後も、相手を大切にし続けられる。",
+    practice: ["冷めたと思っても、すぐ離れずに一週間待つ", "相手の良い所を、3つ書き出す", "近くなった時の「面倒」の正体を、一行で書く"],
+    stop: "冷めた気持ちを、そのまま相手にぶつけること", give: "人を惹きつける最初の勢い" },
+  { id: 10, name: "強がり型", p: [-0.1, 0.2, -0.7, -0.7, 0.8], seat: [4, 5],
+    style: "本当は気になっているのに、平気なふりをするスタイル",
+    catch: "興味ないふりをしている間に、誰かに取られる。",
+    how: ["気になっていても、顔に出さない", "「追う方がダサい」と思って、自分からは行かない", "相手から来たら応えるけど、自分の気持ちは見せない", "傷ついても、「別に」で終わらせる"],
+    core: "あなたは、自信があるから待っているんじゃない。<em>自分から行って断られたら、その自信が崩れる</em>から待っている。「別に」は、自分を守るための言葉だ。",
+    seen: "相手からは「クールで、自分に興味がなさそうな人」。脈がないと思われて、相手は近づくのをやめている。",
+    strength: ["自分のペースを崩さない", "人に流されない", "落ち着いていて、頼りがいがある"],
+    goal: "自分を大切にしたまま、気持ちを先に見せられる。",
+    practice: ["気になる人に、自分から一回だけ話しかける", "「それいいね」を、思った時にすぐ言う", "「別に」と言いそうになったら、本音を一言足す"],
+    stop: "「別に」で、気持ちをなかったことにすること", give: "流されない落ち着き" },
+  // ここから3つは「まだスタート前」のタイプ。答えの向きではなく、最初の3問と「経験がない」の数で決める（preType）
+  { id: 11, name: "卵型", pre: true, howLb: ["人と話す時", "一人の時", "話しかけられると", "うまくいかなかった時"], offer: "人と話す時に止まりやすい所", p: [0.4, 0.4, -1, -0.7, -0.9], seat: [3, 0],
+    style: "人と関わる前に、まだ殻の中で力をためているスタイル",
+    catch: "あなたは遅れているんじゃない。まだ殻を割る前なだけ。",
+    how: ["話す前から緊張して、言葉が出てこない", "一人の方が楽。でも、たまに寂しくなる", "うれしいのに、どう返せばいいか分からない", "「やっぱり自分はダメだ」と、殻に戻る"],
+    core: "あなたが怖いのは、人そのものじゃない。<em>話しかけて、変な空気になる一瞬</em>だ。だから、その一瞬が来ないように、最初から話さない方を選んでいる。",
+    seen: "周りからは「おとなしい人」「静かな人」。嫌われているわけじゃない。まだ、あなたのことを知るきっかけがないだけだ。",
+    strength: ["人の話を、最後までちゃんと聞ける", "一人の時間を過ごせる", "人の痛みに気づける"],
+    goal: "緊張していても、挨拶と一言は自分から言える。",
+    practice: ["毎日一回、誰かに自分から「おはよう」を言う", "何かしてもらったら、相手の目を見て「ありがとう」を言う", "話しかけられたら、答えのあとに一言だけ足す"],
+    stop: "「どうせ変に思われる」と、話す前に決めること", give: "人の話をちゃんと聞ける優しさ" },
+  { id: 12, name: "助走型", pre: true, howLb: ["友達といる時", "異性の前だと", "話しかけられると", "うまくいかなかった時"], offer: "異性の前で止まりやすい所", p: [0.2, 0, -0.7, -0.3, -0.3], seat: [3, 4],
+    style: "人とは話せる。恋愛は、まだ走り出す前のスタイル",
+    catch: "友達とは話せる。足りないのは、異性と話す回数だけ。",
+    how: ["同性の友達とは、ふつうに話せる", "急に、何を話せばいいか分からなくなる", "話しかけられても、短く返して終わってしまう", "うまく話せなかった日を、何度も思い出す"],
+    core: "あなたは、話すのが苦手なんじゃない。<em>異性と話すのに、まだ慣れていない</em>だけだ。友達と話せている時点で、走るための足はもうある。",
+    seen: "異性からは「ちょっと話しかけにくい人」。冷たいんじゃない。まだ話したことがないから、どんな人か分からないだけだ。",
+    strength: ["友達とは自然に話せる", "仲のいい人を大切にできる", "まじめで、ちゃんと考えて話す"],
+    goal: "異性とも、友達と同じくらいの気持ちで一言話せる。",
+    practice: ["授業や係の用事で、異性に一言話しかける", "異性に話しかけられたら、答えのあとに質問を一つ返す", "友達と話している時の自分を、異性の前でも少しだけ出す"],
+    stop: "「何を話せばいいか分からない」で、話す前にやめること", give: "まじめに話を聞く誠実さ" },
+  { id: 13, name: "さなぎ型", pre: true, howLb: ["「好き」について", "恋愛の話になると", "人との関係", "焦った時"], offer: "好きな人がいない今、どう過ごすと差がつくか", p: [-0.3, 0.3, -0.3, 0, 0.3], seat: [2, 5],
+    style: "人とは関われる。でも「好き」が、まだ分からないスタイル",
+    catch: "人とは話せる。でも、まだ誰かを本気で好きになったことがない。",
+    how: ["「好き」がどんな気持ちか、まだよく分からない", "恋愛の話になると、少し置いていかれる気がする", "友達としては、ちゃんと仲良くなれる", "焦って「好きにならなきゃ」と思うと、余計に分からなくなる"],
+    core: "あなたは、恋愛に興味がないんじゃない。<em>まだ、本気で心が動く相手に出会っていない</em>だけだ。焦って好きな人を作らなくていい。さなぎは、中でちゃんと形を作っている。",
+    seen: "周りからは「話しやすいけど、恋愛の話はあまりしない人」。だからこそ、相手は安心してあなたと話せている。",
+    strength: ["誰とでも自然に話せる", "恋愛に振り回されず、自分の毎日がある", "人をよく見て、ちゃんと選べる"],
+    goal: "自分の好きなものを持ったまま、心が動いた時に素直に動ける。",
+    practice: ["自分が本気になれることを、一つ決める", "「この人と話すと楽しい」と思った人を、一人覚えておく", "いいなと思ったことは、その場で相手に言葉にする"],
+    stop: "周りに合わせて「好きな人を作らなきゃ」と焦ること", give: "誰とでも自然に話せる空気" },
 ];
 const HOW_LB = ["好きになり方", "好きになったあと", "仲が深まると", "すれ違った時"];
 
@@ -687,6 +773,12 @@ const SEAT_WHY = {
   5: "前の方の廊下側。前に出ようとしているけど、輪の中心から少しずれている。押すより、相手の話を聞く方が近づける。",
   6: "後ろ寄りの窓際。一人の方ばかり見ていて、周りが見えていない席。視野を広げると、その人ともうまくいく。",
   7: "真ん中のすぐ横。中心まで、あと一席。足りないのは、最後に言葉にする一言だけ。",
+  8: "前寄りの真ん中。目立とうとしなくても、自然に人が話しかけてくる席。あとは、自分から一歩先に出る日を決めるだけ。",
+  9: "前の廊下側の端。すぐ輪に入れて、すぐ出ていける席。出ていく前に、一回立ち止まろう。",
+  10: "一番後ろの廊下側。興味ないふりをして、実は全部見ている席。見ているだけを、一言に変えよう。",
+  11: "窓際の後ろ寄り。教室の声が、まだ少し遠い席。まずは近くの一人に、挨拶するところから。",
+  12: "真ん中寄りの後ろ。友達の輪の中にはいる席。あとは、となりの列の異性に一言話すだけ。",
+  13: "廊下側の真ん中。どの輪にも入れるけど、まだどこにも決めていない席。決めなくていい。心が動く日を待とう。",
 };
 function drawSeats(el, me, you, labels) {
   el.innerHTML = "";
@@ -713,7 +805,7 @@ let invitedCounted = false;
 
 let inviter = null;
 function readHash() {
-  const m = (location.hash || "").match(/^#t([1-7])$/);
+  const m = (location.hash || "").match(/^#t(1[0-3]|[1-9])$/);
   inviter = m ? Number(m[1]) : null;
   const box = $("invite");
   if (inviter && !invitedCounted) { invitedCounted = true; track("invited", "相性リンクから来た"); }
@@ -794,12 +886,12 @@ function buildQuiz() {
       q.querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => answer(i, Number(b.dataset.v), b)));
     } else {
       const text = QS[it.k][0];
-      q.innerHTML = `<p class="qt">${text}</p><div class="scale" role="radiogroup" aria-label="${text}"><span class="end l">ちがう</span>${[1, 2, 3, 4, 5].map((v) => `<button class="dot" data-v="${v}" id="q${i}v${v}" aria-label="${["ちがう", "ややちがう", "どちらでもない", "ややそう", "そう"][v - 1]}"></button>`).join("")}<span class="end r">そう</span></div>`;
-      q.querySelectorAll(".dot").forEach((b) => b.addEventListener("click", () => answer(i, Number(b.dataset.v), b)));
+      q.innerHTML = `<p class="qt">${text}</p><div class="scale" role="radiogroup" aria-label="${text}"><span class="end l">ちがう</span>${[1, 2, 3, 4, 5].map((v) => `<button class="dot" data-v="${v}" id="q${i}v${v}" aria-label="${["ちがう", "ややちがう", "どちらでもない", "ややそう", "そう"][v - 1]}"></button>`).join("")}<span class="end r">そう</span></div><button class="na" data-v="0" id="q${i}v0">経験がない・想像できない</button>`;
+      q.querySelectorAll(".dot,.na").forEach((b) => b.addEventListener("click", () => answer(i, Number(b.dataset.v), b)));
     }
-    q.addEventListener("click", (e) => { if (!e.target.closest(".dot,.pick") && (ans[i] !== null || i === firstOpen())) focusQ(i); });
+    q.addEventListener("click", (e) => { if (!e.target.closest(".dot,.pick,.na") && (ans[i] !== null || i === firstOpen())) focusQ(i); });
     list.appendChild(q);
-    if (i === NP - 1) { const n = document.createElement("p"); n.className = "qnote"; n.textContent = "ここから24問。好きな人がいなくても、友達や気になった人との関わりで答えて。"; list.appendChild(n); }
+    if (i === NP - 1) { const n = document.createElement("p"); n.className = "qnote"; n.textContent = "ここから30問。迷ったら直感で。経験がなくて答えようがない問いは、下の「経験がない・想像できない」を押していい。"; list.appendChild(n); }
   });
 }
 function firstOpen() { const k = ans.indexOf(null); return k === -1 ? ITEMS.length - 1 : k; }
@@ -808,7 +900,7 @@ function paint() {
     const q = $(`q${i}`);
     q.classList.toggle("active", i === cur);
     q.classList.toggle("done", ans[i] !== null && i !== cur);
-    q.querySelectorAll(".dot,.pick").forEach((d) => d.classList.toggle("on", Number(d.dataset.v) === ans[i]));
+    q.querySelectorAll(".dot,.pick,.na").forEach((d) => d.classList.toggle("on", Number(d.dataset.v) === ans[i]));
   });
   const n = ans.filter((x) => x !== null).length;
   $("pbar").style.width = `${(n / ITEMS.length) * 100}%`;
@@ -842,16 +934,40 @@ function goHome() { $("veil").classList.remove("play"); veilBusy = false; show("
 function axisScores() {
   const sum = {}, n = {};
   AXES.forEach((a) => { sum[a.key] = 0; n[a.key] = 0; });
-  QS.forEach(([, ax, dir], i) => { const v = ans[NP + i] ?? 3; sum[ax] += dir * (v - 3) / 2; n[ax]++; });
-  return AXES.map((a) => sum[a.key] / n[a.key]);
+  QS.forEach(([, ax, dir], i) => { const v = ans[NP + i] ?? 3; if (v === 0) return; sum[ax] += dir * (v - 3) / 2; n[ax]++; });
+  return AXES.map((a) => (n[a.key] ? sum[a.key] / n[a.key] : 0));
 }
-// 4つの軸の傾きの「向き」が一番近いスタイルを選ぶ。BIASは、でたらめに答えた時に7つが同じくらい出るように合わせた小さな補正
-const BIAS = { 1: 0.134, 2: -0.022, 3: 0.076, 4: -0.185, 5: -0.078, 6: 0.063, 7: 0.011 };
-function nearest(v) {
+// 5つの軸の傾きの「向き」が一番近いスタイルを選ぶ。BIASは、でたらめに答えた時に10が同じくらい出るように合わせた小さな補正
+const BIAS = { 1: 0.059, 2: 0.024, 3: 0.045, 4: -0.025, 5: -0.026, 6: 0.045, 7: 0, 8: -0.111, 9: -0.032, 10: 0.021 };
+function ranked(v) {
   const norm = (a) => Math.sqrt(a.reduce((s, x) => s + x * x, 0)) || 1e-9;
-  let best = TYPES[0], bs = -Infinity;
-  for (const t of TYPES) { const s = t.p.reduce((acc, x, i) => acc + x * v[i], 0) / (norm(t.p) * norm(v)) + BIAS[t.id]; if (s > bs) { bs = s; best = t; } }
-  return best.id;
+  return TYPES.filter((t) => !t.pre).map((t) => ({ id: t.id, s: t.p.reduce((acc, x, i) => acc + x * v[i], 0) / (norm(t.p) * norm(v)) + BIAS[t.id] })).sort((x, y) => y.s - x.s);
+}
+function nearest(v) { return ranked(v)[0].id; }
+// 答えの強さ（0〜1）。「どちらでもない」ばかりだと0に近い
+function strength(v) { return Math.sqrt(v.reduce((s, x) => s + x * x, 0) / v.length); }
+// 「まだスタート前」の子：今の状況が「好きな人はいない／気になる人がいる」で、
+// 人と話すこと自体が怖い→卵型、異性と話せない→助走型、好きな人がいなくて「経験がない」が6問以上→さなぎ型
+function naCount() { return QS.reduce((c, _, i) => c + (ans[NP + i] === 0 ? 1 : 0), 0); }
+function preType() {
+  const now = ans[1] ?? 0, worry = ans[2] ?? 0;
+  if (now > 1) return null;
+  if (worry === 0) return 11;
+  if (worry === 1) return 12;
+  if (now === 0 && naCount() >= 6) return 13;
+  return null;
+}
+// 2位との差がこれより小さい時は「〇〇型（△△型寄り）」と出す
+const NEAR = 0.04;
+// 「なぜこのタイプか」：タイプの向きに一番効いた答えを2つ
+function whyItems(id) {
+  const p = T(id).p, out = [];
+  QS.forEach(([text, ax, dir], i) => {
+    const v = ans[NP + i]; if (v == null || v === 3 || v === 0) return;
+    const k = AXES.findIndex((a) => a.key === ax);
+    out.push({ text, v, w: dir * (v - 3) / 2 * p[k] });
+  });
+  return out.filter((o) => o.w > 0).sort((a, b) => b.w - a.w).slice(0, 2);
 }
 
 function finish() {
@@ -860,9 +976,11 @@ function finish() {
   ps.forEach((p) => p.classList.remove("on"));
   ps.forEach((p, i) => setTimeout(() => p.classList.add("on"), 250 + i * 650));
   setTimeout(() => {
-    const v = axisScores(), id = nearest(v);
+    const v = axisScores(), r = ranked(v), pre = preType(), id = pre || r[0].id;
     try { localStorage.setItem("houkago_type", String(id)); } catch (e) {}
-    renderResult(id, v);
+    // スタート前の子には、「恋愛が始まったら出やすい形」として答えの向きで一番近いタイプを添える（答えが少なすぎる時は出さない）
+    const alt = pre ? (strength(v) >= 0.18 && naCount() < 15 ? r[0].id : null) : (r[1].s > r[0].s - NEAR ? r[1].id : null);
+    renderResult(id, v, alt);
   }, 2400);
 }
 
@@ -887,13 +1005,40 @@ function compat(a, va, b) {
 function stretch(a) { return Math.min(1, Math.abs(a) / 0.5) ** 0.6; }
 function pctOf(a) { return 50 + Math.round(stretch(a) * 45); }
 let current = null, curVec = null;
-function renderResult(id, v) {
+function renderResult(id, v, alt = null) {
   track("result", "結果まで行った"); track("type-" + id, "結果：" + T(id).name);
   current = id; curVec = v;
   const t = T(id);
   $("rType").textContent = t.name;
   $("rStyle").textContent = t.style;
   $("rCatch").textContent = t.catch;
+  // 2位とほぼ同点の時は、もう一つの顔も見せる
+  $("rAlt").hidden = !alt;
+  if (alt) $("rAlt").textContent = t.pre
+    ? `好きな人ができたら、${T(alt).name}の形が出やすい。「${T(alt).catch}」`
+    : `${T(alt).name}の顔も、少しある。「${T(alt).catch}」に覚えがあれば、そっちも読んでみて。`;
+  // 今の状況と、タイプの文がぶつからないように一言足す
+  const nowAns = ans[1] ?? 0;
+  const NOW_NOTE = { 0: "今は好きな人がいなくても大丈夫。これは、好きな人ができた時に出やすい形。", 4: "付き合っている今も、この形はすれ違いの元として出やすい。", 5: "終わった恋を振り返ると、この形が出ていたかもしれない。" };
+  const nowNote = t.pre ? "" : NOW_NOTE[nowAns] || "";
+  $("rNowNote").hidden = !nowNote;
+  $("rNowNote").textContent = nowNote;
+  // 「どちらでもない」ばかりの時は、結果が弱いことを伝える
+  const weak = !t.pre && strength(v) < 0.18;
+  $("rWeak").hidden = !weak;
+  $("rWeak").textContent = weak ? "答えが「どちらでもない」に集まっていて、この結果はまだ弱め。直感で答え直すと、もっとはっきり出る。" : "";
+  // なぜこのタイプか
+  const LB = ["ちがう", "ややちがう", "どちらでもない", "ややそう", "そう"];
+  let whyLines;
+  if (t.pre) {
+    const na = naCount();
+    whyLines = [`最初の問いで<b>「${PRE[1].opts[nowAns]}」「${PRE[2].opts[ans[2] ?? 0]}」</b>を選んだ`];
+    if (na > 0) whyLines.push(`30問のうち<b>${na}問</b>が「経験がない・想像できない」だった。まだ経験していないだけで、できないわけじゃない`);
+  } else whyLines = whyItems(id).map((w) => `『${w.text}』に<b>「${LB[w.v - 1]}」</b>と答えた`);
+  $("whyTile").hidden = whyLines.length === 0;
+  $("rWhy").innerHTML = whyLines.map((s) => `<li>${s}</li>`).join("");
+  document.querySelectorAll("[data-hit]").forEach((b) => { b.disabled = false; b.classList.remove("on"); });
+  $("hitNote").textContent = "押した数だけを数えて、診断を直すのに使います（答えの中身は送りません）。";
   // 心の地図：横＝距離（左が近づきたい）、縦＝揺れ（上が揺れる）
   // 平均点は0付近に集まりやすいので、傾きの向きはそのままに、距離を広げて見せる。ほぼ真ん中の人はスタイルの向きに置く
   let dx = v[1], dy = v[0];
@@ -904,7 +1049,7 @@ function renderResult(id, v) {
   document.querySelectorAll("#map .qd").forEach((d) => d.classList.toggle("on", d.dataset.q === q));
   $("mapDot").style.left = "50%"; $("mapDot").style.top = "50%";
   $("mapNote").textContent = `心の揺れ ${pctOf(dy)}%（${dy >= 0 ? AXES[0].plus : AXES[0].minus}）、心の距離 ${pctOf(dx)}%（${dx >= 0 ? AXES[1].plus : AXES[1].minus}）。`;
-  $("rBars").innerHTML = [2, 3].map((i) => {
+  $("rBars").innerHTML = [2, 3, 4].map((i) => {
     const a = AXES[i], xv = v[i], pct = pctOf(xv), plus = xv >= 0, w = stretch(Math.abs(xv)) * 46;
     const left = plus ? 50 : 50 - w, width = Math.max(w, 2);
     return `<div class="barrow"><div class="top"><span>${a.name}</span><span><b data-count="${pct}">0</b>%　${plus ? a.plus : a.minus}</span></div>
@@ -913,7 +1058,7 @@ function renderResult(id, v) {
   }).join("");
   drawSeats($("rSeats"), t.seat, inviter ? T(inviter).seat : null, false);
   $("rSeatWhy").textContent = SEAT_WHY[id] + (inviter && inviter !== id ? `　相手の${T(inviter).name}は、ピンクの席にいる。` : "");
-  $("rHow").innerHTML = t.how.map((h, i) => `<div><b>${HOW_LB[i]}</b><span>${h}</span></div>`).join("");
+  $("rHow").innerHTML = t.how.map((h, i) => `<div><b>${(t.howLb || HOW_LB)[i]}</b><span>${h}</span></div>`).join("");
   $("rCore").innerHTML = t.core;
   $("rSeen").textContent = t.seen;
   $("rStrength").innerHTML = t.strength.map((s) => `<li>${s}</li>`).join("");
@@ -925,14 +1070,21 @@ function renderResult(id, v) {
   $("rNowTag").textContent = `${PRE[1].opts[now]}　／　${PRE[2].opts[worry]}`;
   $("rNow").textContent = NOW[now];
   $("rFirst").textContent = FIRST[worry];
+  LAST_TYPE = t.name;
   const forBoys = sex !== 1 && worry <= 4;
   if (forBoys) {
     $("offerLb").textContent = "教室の真ん中に立てなかった男子へ";
-    $("offerTitle").textContent = "モテるまでの地図を、一冊にした。";
-    $("offerBody").textContent = `清潔感と見た目、会話、教室での居場所と異性との接点、自分の世界と余裕、行動の量。モテの土台を5つに分けて、${t.name}の人がどこから始めればいいかを書いた。自分の悩みに合わせた答えがほしい人には、個別の相談も用意している。`;
-    $("offerBtn").textContent = "noteを読む（330円）";
-    $("offerBtn").href = "https://note.com/kyoshitsu_sanbou/n/nddb1661e8f2c";
-    $("offerNote").textContent = "";
+    $("offerTitle").textContent = `${t.name}の続きを、LINEで渡す。`;
+    $("offerBody").textContent = t.pre
+      ? `${t.name}の人が、${t.offer}。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で、LINEで受け取れる。`
+      : `${t.name}の人が、好きな子の前でつまずきやすい所。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で、LINEで受け取れる。`;
+    $("offerBtn").textContent = "LINEで続きを受け取る（無料）";
+    $("offerBtn").href = LINE_URL;
+    $("offerCopy").hidden = false;
+    $("offerSteps").hidden = false;
+    $("offerSteps").textContent = `① 上のボタンで友だち追加　② 「${t.name}」と送る　→ あなたのタイプ専用の続きが届く`;
+    $("offerNoteLink").hidden = false;
+    $("offerNote").textContent = "LINEの名前やアイコンは、僕にしか見えません。返事はいつでもやめられます。";
   } else if (sex === 1) {
     $("offerLb").textContent = "女子のあなたへ";
     $("offerTitle").textContent = "男子の頭の中も、インスタで話している。";
@@ -942,10 +1094,13 @@ function renderResult(id, v) {
     $("offerNote").textContent = "";
   } else {
     $("offerLb").textContent = "もっと知りたいあなたへ";
-    $("offerTitle").textContent = "このスタイルの続きは、インスタで。";
-    $("offerBody").textContent = `${t.name}のクセを整える練習と、2人の関係で起きやすいすれ違いの話を、インスタで出していく。`;
-    $("offerBtn").textContent = "インスタを見る";
-    $("offerBtn").href = "https://www.instagram.com/kyoshitsu_sanbou/";
+    $("offerTitle").textContent = `${t.name}の続きを、LINEで渡す。`;
+    $("offerBody").textContent = `${t.name}のクセが、2人の関係でどう出やすいか。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で受け取れる。`;
+    $("offerBtn").textContent = "LINEで続きを受け取る（無料）";
+    $("offerBtn").href = LINE_URL;
+    $("offerCopy").hidden = false;
+    $("offerSteps").hidden = false;
+    $("offerSteps").textContent = `① 上のボタンで友だち追加　② 「${t.name}」と送る　→ あなたのタイプ専用の続きが届く`;
     $("offerNote").textContent = "";
   }
   if (inviter) {
@@ -1002,7 +1157,7 @@ async function makeImage() {
   for (const ch of t.style) { if (g.measureText(line + ch).width > maxW) { g.fillText(line, cx, y); line = ch; y += 66; } else line += ch; }
   g.fillText(line, cx, y);
   y += 120; g.font = font(600, 34);
-  AXES.forEach((a, i) => { const xv = curVec[i], pct = pctOf(xv); g.fillStyle = "#86868b"; g.fillText(`${a.name}　${pct}%　${xv >= 0 ? a.plus : a.minus}`, cx, y + i * 62); });
+  AXES.slice(0, 4).forEach((a, i) => { const xv = curVec[i], pct = pctOf(xv); g.fillStyle = "#86868b"; g.fillText(`${a.name}　${pct}%　${xv >= 0 ? a.plus : a.minus}`, cx, y + i * 62); });
   g.fillStyle = "#ff9fb3"; g.font = font(800, 54); g.fillText("あなたは何型？相性見せて", cx, 1520);
   g.fillStyle = "#f5f5f7"; g.font = font(700, 38); g.fillText(IG, cx, 1600);
   const img = $("storyimg"); img.src = cv.toDataURL("image/png"); img.hidden = false; $("imgnote").hidden = false;
@@ -1014,9 +1169,16 @@ const tap = (fn, kind = "pick", wait = 0) => (e) => { feel(e.currentTarget, kind
 document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", tap(goHome, "pick", 200)));
 $("seeResult").addEventListener("click", tap(finish, "start", 260));
 $("again").addEventListener("click", tap(startQuiz, "start", 260));
+document.querySelectorAll("[data-hit]").forEach((b) => b.addEventListener("click", tap(() => {
+  if (b.disabled) return;
+  track("hit-" + b.dataset.hit + "-t" + current, "当たってた？：" + b.textContent + "（" + T(current).name + "）");
+  document.querySelectorAll("[data-hit]").forEach((x) => { x.disabled = true; x.classList.toggle("on", x === b); });
+  $("hitNote").textContent = "ありがとう。";
+})));
 $("again2").addEventListener("click", tap(startQuiz, "start", 260));
 $("share").addEventListener("click", tap(shareLink));
 $("mkimg").addEventListener("click", tap(makeImage));
+$("offerCopy").addEventListener("click", async (e) => { const n = $("rName") ? $("rName").textContent.trim() : ""; try { await navigator.clipboard.writeText(LAST_TYPE || n); e.currentTarget.textContent = "コピーしました"; } catch (_) { e.currentTarget.textContent = LAST_TYPE || n; } track("copy", "タイプ名をコピーした"); });
 $("offerBtn").addEventListener("click", (e) => { feel(e.currentTarget, "pick"); track("offer", "結果ページのボタンを押した"); });
 addEventListener("hashchange", readHash);
 readHash();
