@@ -1072,36 +1072,32 @@ function renderResult(id, v, alt = null) {
   $("rFirst").textContent = FIRST[worry];
   LAST_TYPE = t.name;
   const forBoys = sex !== 1 && worry <= 4;
+  const NOTE_URL = "https://note.com/kyoshitsu_sanbou/n/nddb1661e8f2c";
+  const noteOffer = (lb) => {
+    $("offerLb").textContent = lb;
+    $("offerTitle").textContent = "付き合うまでの順番を、一冊の地図にした。";
+    $("offerBody").textContent = `教室の端にいた僕が、一度も話したことのない子と付き合うまでにやった順番を、全部書いた。${t.name}の人も、この順番のどこから始めればいいかが分かる。買ってくれた人は、僕と15分の電話相談が1回できる（毎月10名まで）。`;
+    $("offerBtn").textContent = "330円の地図を読む";
+    $("offerBtn").href = NOTE_URL;
+    $("offerCopy").hidden = true;
+    $("offerSteps").hidden = true;
+    $("offerNoteLink").hidden = true;
+    $("offerNote").textContent = "クレカがなくても、PayPayかキャリア決済（スマホ代と一緒に払う）で買える。";
+  };
   if (forBoys) {
-    $("offerLb").textContent = "教室の真ん中に立てなかった男子へ";
-    $("offerTitle").textContent = `${t.name}の続きを、LINEで渡す。`;
-    $("offerBody").textContent = t.pre
-      ? `${t.name}の人が、${t.offer}。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で、LINEで受け取れる。`
-      : `${t.name}の人が、好きな子の前でつまずきやすい所。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で、LINEで受け取れる。`;
-    $("offerBtn").textContent = "LINEで続きを受け取る（無料）";
-    $("offerBtn").href = LINE_URL;
-    $("offerCopy").hidden = false;
-    $("offerSteps").hidden = false;
-    $("offerSteps").textContent = `① 上のボタンで友だち追加　② 「${t.name}」と送る　→ あなたのタイプ専用の続きが届く`;
-    $("offerNoteLink").hidden = false;
-    $("offerNote").textContent = "LINEの名前やアイコンは、僕にしか見えません。返事はいつでもやめられます。";
+    noteOffer("教室の真ん中に立てなかった男子へ");
   } else if (sex === 1) {
     $("offerLb").textContent = "女子のあなたへ";
     $("offerTitle").textContent = "男子の頭の中も、インスタで話している。";
     $("offerBody").textContent = `${t.name}のあなたが、自分のペースを守りながら人と近づくヒントを、インスタで出していく。気になる人に、この診断を送ってみるのもあり。`;
     $("offerBtn").textContent = "インスタを見る";
     $("offerBtn").href = "https://www.instagram.com/kyoshitsu_sanbou/";
+    $("offerCopy").hidden = true;
+    $("offerSteps").hidden = true;
+    $("offerNoteLink").hidden = true;
     $("offerNote").textContent = "";
   } else {
-    $("offerLb").textContent = "もっと知りたいあなたへ";
-    $("offerTitle").textContent = `${t.name}の続きを、LINEで渡す。`;
-    $("offerBody").textContent = `${t.name}のクセが、2人の関係でどう出やすいか。それから、あなた専用の作戦を立てるための質問。答えてくれたら、僕が全部読んで返す。無料で受け取れる。`;
-    $("offerBtn").textContent = "LINEで続きを受け取る（無料）";
-    $("offerBtn").href = LINE_URL;
-    $("offerCopy").hidden = false;
-    $("offerSteps").hidden = false;
-    $("offerSteps").textContent = `① 上のボタンで友だち追加　② 「${t.name}」と送る　→ あなたのタイプ専用の続きが届く`;
-    $("offerNote").textContent = "";
+    noteOffer("もっと知りたいあなたへ");
   }
   if (inviter) {
     const c = compat(id, v, inviter);
